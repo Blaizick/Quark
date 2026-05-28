@@ -1,0 +1,225 @@
+﻿  imgui_impl_opengl3.cpp
+  imgui_impl_sdl3.cpp
+  imgui.cpp
+  imgui_demo.cpp
+  imgui_draw.cpp
+  imgui_tables.cpp
+  imgui_widgets.cpp
+  imgui_stdlib.cpp
+  QuarkEditor.cpp
+  main.cpp
+  GameViewportPanel.cpp
+  InspectorPanel.cpp
+  SceneHierarchyPanel.cpp
+C:\Projects\Project17\src\core\structs\Color.h(23,54): warning C4244: 'initializing': conversion from 'float' to 'uint8_t', possible loss of data
+  (compiling source file '../../main.cpp')
+  
+C:\Projects\Project17\src\core\structs\Color.h(23,66): warning C4244: 'initializing': conversion from 'float' to 'uint8_t', possible loss of data
+  (compiling source file '../../main.cpp')
+  
+C:\Projects\Project17\src\core\structs\Color.h(23,78): warning C4244: 'initializing': conversion from 'float' to 'uint8_t', possible loss of data
+  (compiling source file '../../main.cpp')
+  
+C:\Projects\Project17\src\core\structs\Color.h(23,90): warning C4244: 'initializing': conversion from 'float' to 'uint8_t', possible loss of data
+  (compiling source file '../../main.cpp')
+  
+C:\Projects\Project17\src\core\structs\Color.h(23,54): warning C4244: 'initializing': conversion from 'float' to 'uint8_t', possible loss of data
+  (compiling source file '../../QuarkEditor.cpp')
+  
+C:\Projects\Project17\src\core\structs\Color.h(23,66): warning C4244: 'initializing': conversion from 'float' to 'uint8_t', possible loss of data
+  (compiling source file '../../QuarkEditor.cpp')
+  
+C:\Projects\Project17\src\core\structs\Color.h(23,78): warning C4244: 'initializing': conversion from 'float' to 'uint8_t', possible loss of data
+  (compiling source file '../../QuarkEditor.cpp')
+  
+C:\Projects\Project17\src\core\structs\Color.h(23,90): warning C4244: 'initializing': conversion from 'float' to 'uint8_t', possible loss of data
+  (compiling source file '../../QuarkEditor.cpp')
+  
+C:\Projects\Project17\src\core\structs\Color.h(23,54): warning C4244: 'initializing': conversion from 'float' to 'uint8_t', possible loss of data
+  (compiling source file '../../panels/GameViewportPanel.cpp')
+  
+C:\Projects\Project17\src\core\structs\Color.h(23,66): warning C4244: 'initializing': conversion from 'float' to 'uint8_t', possible loss of data
+  (compiling source file '../../panels/GameViewportPanel.cpp')
+  
+C:\Projects\Project17\src\core\structs\Color.h(23,78): warning C4244: 'initializing': conversion from 'float' to 'uint8_t', possible loss of data
+  (compiling source file '../../panels/GameViewportPanel.cpp')
+  
+C:\Projects\Project17\src\core\structs\Color.h(23,90): warning C4244: 'initializing': conversion from 'float' to 'uint8_t', possible loss of data
+  (compiling source file '../../panels/GameViewportPanel.cpp')
+  
+C:\Projects\Project17\src\core\structs\Color.h(23,54): warning C4244: 'initializing': conversion from 'float' to 'uint8_t', possible loss of data
+  (compiling source file '../../panels/SceneHierarchyPanel.cpp')
+  
+C:\Projects\Project17\src\core\structs\Color.h(23,66): warning C4244: 'initializing': conversion from 'float' to 'uint8_t', possible loss of data
+  (compiling source file '../../panels/SceneHierarchyPanel.cpp')
+  
+C:\Projects\Project17\src\core\structs\Color.h(23,78): warning C4244: 'initializing': conversion from 'float' to 'uint8_t', possible loss of data
+  (compiling source file '../../panels/SceneHierarchyPanel.cpp')
+  
+C:\Projects\Project17\src\core\structs\Color.h(23,90): warning C4244: 'initializing': conversion from 'float' to 'uint8_t', possible loss of data
+  (compiling source file '../../panels/SceneHierarchyPanel.cpp')
+  
+C:\Projects\Project17\src\core\structs\Color.h(23,54): warning C4244: 'initializing': conversion from 'float' to 'uint8_t', possible loss of data
+  (compiling source file '../../panels/InspectorPanel.cpp')
+  
+C:\Projects\Project17\src\core\structs\Color.h(23,66): warning C4244: 'initializing': conversion from 'float' to 'uint8_t', possible loss of data
+  (compiling source file '../../panels/InspectorPanel.cpp')
+  
+C:\Projects\Project17\src\core\structs\Color.h(23,78): warning C4244: 'initializing': conversion from 'float' to 'uint8_t', possible loss of data
+  (compiling source file '../../panels/InspectorPanel.cpp')
+  
+C:\Projects\Project17\src\core\structs\Color.h(23,90): warning C4244: 'initializing': conversion from 'float' to 'uint8_t', possible loss of data
+  (compiling source file '../../panels/InspectorPanel.cpp')
+  
+C:\Projects\Project17\src\editor\panels\GameViewportPanel.cpp(20,79): warning C4244: '=': conversion from 'float' to 'uint32_t', possible loss of data
+C:\Projects\Project17\src\editor\panels\GameViewportPanel.cpp(21,80): warning C4244: '=': conversion from 'float' to 'uint32_t', possible loss of data
+C:\Projects\Project17\src\core\Objects.h(54,31): warning C4267: '=': conversion from 'size_t' to 'uint32_t', possible loss of data
+  (compiling source file '../../main.cpp')
+      C:\Projects\Project17\src\core\Objects.h(54,31):
+      the template instantiation context (the oldest one first) is
+          C:\Projects\Project17\src\core\Sprite.h(145,54):
+          see reference to function template instantiation 'Quark::ObjectHandle Quark::ObjectManager::add<Quark::Texture,>(void)' being compiled
+          C:\Projects\Project17\src\core\Objects.h(117,34):
+          see reference to function template instantiation 'Quark::ObjectHandle Quark::ObjectPool<Quark::Texture>::add<>(void)' being compiled
+  
+C:\Projects\Project17\src\core\Objects.h(54,31): warning C4267: '=': conversion from 'size_t' to 'uint32_t', possible loss of data
+  (compiling source file '../../panels/GameViewportPanel.cpp')
+      C:\Projects\Project17\src\core\Objects.h(54,31):
+      the template instantiation context (the oldest one first) is
+          C:\Projects\Project17\src\core\Sprite.h(145,54):
+          see reference to function template instantiation 'Quark::ObjectHandle Quark::ObjectManager::add<Quark::Texture,>(void)' being compiled
+          C:\Projects\Project17\src\core\Objects.h(117,34):
+          see reference to function template instantiation 'Quark::ObjectHandle Quark::ObjectPool<Quark::Texture>::add<>(void)' being compiled
+  
+C:\Projects\Project17\src\core\Objects.h(54,31): warning C4267: '=': conversion from 'size_t' to 'uint32_t', possible loss of data
+  (compiling source file '../../panels/SceneHierarchyPanel.cpp')
+      C:\Projects\Project17\src\core\Objects.h(54,31):
+      the template instantiation context (the oldest one first) is
+          C:\Projects\Project17\src\core\Sprite.h(145,54):
+          see reference to function template instantiation 'Quark::ObjectHandle Quark::ObjectManager::add<Quark::Texture,>(void)' being compiled
+          C:\Projects\Project17\src\core\Objects.h(117,34):
+          see reference to function template instantiation 'Quark::ObjectHandle Quark::ObjectPool<Quark::Texture>::add<>(void)' being compiled
+  
+C:\Projects\Project17\src\core\Objects.h(54,31): warning C4267: '=': conversion from 'size_t' to 'uint32_t', possible loss of data
+  (compiling source file '../../QuarkEditor.cpp')
+      C:\Projects\Project17\src\core\Objects.h(54,31):
+      the template instantiation context (the oldest one first) is
+          C:\Projects\Project17\src\core\Sprite.h(145,54):
+          see reference to function template instantiation 'Quark::ObjectHandle Quark::ObjectManager::add<Quark::Texture,>(void)' being compiled
+          C:\Projects\Project17\src\core\Objects.h(117,34):
+          see reference to function template instantiation 'Quark::ObjectHandle Quark::ObjectPool<Quark::Texture>::add<>(void)' being compiled
+  
+C:\Projects\Project17\src\core\Objects.h(54,31): warning C4267: '=': conversion from 'size_t' to 'uint32_t', possible loss of data
+  (compiling source file '../../panels/InspectorPanel.cpp')
+      C:\Projects\Project17\src\core\Objects.h(54,31):
+      the template instantiation context (the oldest one first) is
+          C:\Projects\Project17\src\core\Sprite.h(145,54):
+          see reference to function template instantiation 'Quark::ObjectHandle Quark::ObjectManager::add<Quark::Texture,>(void)' being compiled
+          C:\Projects\Project17\src\core\Objects.h(117,34):
+          see reference to function template instantiation 'Quark::ObjectHandle Quark::ObjectPool<Quark::Texture>::add<>(void)' being compiled
+  
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_free referenced in function "char const * __cdecl ImGui_ImplSDL3_GetClipboardText(struct ImGuiContext *)" (?ImGui_ImplSDL3_GetClipboardText@@YAPEBDPEAUImGuiContext@@@Z)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetPointerProperty referenced in function "void __cdecl ImGui_ImplSDL3_CreateWindow(struct ImGuiViewport *)" (?ImGui_ImplSDL3_CreateWindow@@YAXPEAUImGuiViewport@@@Z)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_SetClipboardText referenced in function "void __cdecl ImGui_ImplSDL3_SetClipboardText(struct ImGuiContext *,char const *)" (?ImGui_ImplSDL3_SetClipboardText@@YAXPEAUImGuiContext@@PEBD@Z)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetClipboardText referenced in function "char const * __cdecl ImGui_ImplSDL3_GetClipboardText(struct ImGuiContext *)" (?ImGui_ImplSDL3_GetClipboardText@@YAPEBDPEAUImGuiContext@@@Z)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_HasClipboardText referenced in function "char const * __cdecl ImGui_ImplSDL3_GetClipboardText(struct ImGuiContext *)" (?ImGui_ImplSDL3_GetClipboardText@@YAPEBDPEAUImGuiContext@@@Z)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetCurrentVideoDriver referenced in function "bool __cdecl ImGui_ImplSDL3_Init(struct SDL_Window *,struct SDL_Renderer *,void *)" (?ImGui_ImplSDL3_Init@@YA_NPEAUSDL_Window@@PEAUSDL_Renderer@@PEAX@Z)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetDisplays referenced in function "void __cdecl ImGui_ImplSDL3_UpdateMonitors(void)" (?ImGui_ImplSDL3_UpdateMonitors@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetDisplayBounds referenced in function "void __cdecl ImGui_ImplSDL3_UpdateMonitors(void)" (?ImGui_ImplSDL3_UpdateMonitors@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetDisplayUsableBounds referenced in function "void __cdecl ImGui_ImplSDL3_UpdateMonitors(void)" (?ImGui_ImplSDL3_UpdateMonitors@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetDisplayContentScale referenced in function "void __cdecl ImGui_ImplSDL3_UpdateMonitors(void)" (?ImGui_ImplSDL3_UpdateMonitors@@YAXXZ)
+main.obj : error LNK2001: unresolved external symbol SDL_GetDisplayContentScale
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_CreateWindow referenced in function "void __cdecl ImGui_ImplSDL3_CreateWindow(struct ImGuiViewport *)" (?ImGui_ImplSDL3_CreateWindow@@YAXPEAUImGuiViewport@@@Z)
+main.obj : error LNK2001: unresolved external symbol SDL_CreateWindow
+Core.lib(Window.obj) : error LNK2001: unresolved external symbol SDL_CreateWindow
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetWindowID referenced in function "void __cdecl ImGui_ImplSDL3_CreateWindow(struct ImGuiViewport *)" (?ImGui_ImplSDL3_CreateWindow@@YAXPEAUImGuiViewport@@@Z)
+main.obj : error LNK2001: unresolved external symbol SDL_GetWindowID
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetWindowFromID referenced in function "void __cdecl ImGui_ImplSDL3_CreateWindow(struct ImGuiViewport *)" (?ImGui_ImplSDL3_CreateWindow@@YAXPEAUImGuiViewport@@@Z)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetWindowProperties referenced in function "void __cdecl ImGui_ImplSDL3_CreateWindow(struct ImGuiViewport *)" (?ImGui_ImplSDL3_CreateWindow@@YAXPEAUImGuiViewport@@@Z)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetWindowFlags referenced in function "void __cdecl ImGui_ImplSDL3_CreateWindow(struct ImGuiViewport *)" (?ImGui_ImplSDL3_CreateWindow@@YAXPEAUImGuiViewport@@@Z)
+main.obj : error LNK2001: unresolved external symbol SDL_GetWindowFlags
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_SetWindowTitle referenced in function "void __cdecl ImGui_ImplSDL3_SetWindowTitle(struct ImGuiViewport *,char const *)" (?ImGui_ImplSDL3_SetWindowTitle@@YAXPEAUImGuiViewport@@PEBD@Z)
+Core.lib(Window.obj) : error LNK2001: unresolved external symbol SDL_SetWindowTitle
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_SetWindowPosition referenced in function "void __cdecl ImGui_ImplSDL3_CreateWindow(struct ImGuiViewport *)" (?ImGui_ImplSDL3_CreateWindow@@YAXPEAUImGuiViewport@@@Z)
+main.obj : error LNK2001: unresolved external symbol SDL_SetWindowPosition
+Core.lib(Window.obj) : error LNK2001: unresolved external symbol SDL_SetWindowPosition
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetWindowPosition referenced in function "struct ImVec2 __cdecl ImGui_ImplSDL3_GetWindowPos(struct ImGuiViewport *)" (?ImGui_ImplSDL3_GetWindowPos@@YA?AUImVec2@@PEAUImGuiViewport@@@Z)
+Core.lib(Window.obj) : error LNK2001: unresolved external symbol SDL_GetWindowPosition
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_SetWindowSize referenced in function "void __cdecl ImGui_ImplSDL3_SetWindowSize(struct ImGuiViewport *,struct ImVec2)" (?ImGui_ImplSDL3_SetWindowSize@@YAXPEAUImGuiViewport@@UImVec2@@@Z)
+Core.lib(Window.obj) : error LNK2001: unresolved external symbol SDL_SetWindowSize
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetWindowSize referenced in function "struct ImVec2 __cdecl ImGui_ImplSDL3_GetWindowFramebufferScale(struct ImGuiViewport *)" (?ImGui_ImplSDL3_GetWindowFramebufferScale@@YA?AUImVec2@@PEAUImGuiViewport@@@Z)
+Core.lib(Window.obj) : error LNK2001: unresolved external symbol SDL_GetWindowSize
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetWindowSizeInPixels referenced in function "struct ImVec2 __cdecl ImGui_ImplSDL3_GetWindowFramebufferScale(struct ImGuiViewport *)" (?ImGui_ImplSDL3_GetWindowFramebufferScale@@YA?AUImVec2@@PEAUImGuiViewport@@@Z)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_ShowWindow referenced in function "void __cdecl ImGui_ImplSDL3_ShowWindow(struct ImGuiViewport *)" (?ImGui_ImplSDL3_ShowWindow@@YAXPEAUImGuiViewport@@@Z)
+main.obj : error LNK2001: unresolved external symbol SDL_ShowWindow
+Core.lib(Window.obj) : error LNK2001: unresolved external symbol SDL_ShowWindow
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_RaiseWindow referenced in function "void __cdecl ImGui_ImplSDL3_SetWindowFocus(struct ImGuiViewport *)" (?ImGui_ImplSDL3_SetWindowFocus@@YAXPEAUImGuiViewport@@@Z)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_SetWindowOpacity referenced in function "void __cdecl ImGui_ImplSDL3_SetWindowAlpha(struct ImGuiViewport *,float)" (?ImGui_ImplSDL3_SetWindowAlpha@@YAXPEAUImGuiViewport@@M@Z)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_SetWindowParent referenced in function "void __cdecl ImGui_ImplSDL3_CreateWindow(struct ImGuiViewport *)" (?ImGui_ImplSDL3_CreateWindow@@YAXPEAUImGuiViewport@@@Z)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_DestroyWindow referenced in function "void __cdecl ImGui_ImplSDL3_DestroyWindow(struct ImGuiViewport *)" (?ImGui_ImplSDL3_DestroyWindow@@YAXPEAUImGuiViewport@@@Z)
+main.obj : error LNK2001: unresolved external symbol SDL_DestroyWindow
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GL_SetAttribute referenced in function "void __cdecl ImGui_ImplSDL3_CreateWindow(struct ImGuiViewport *)" (?ImGui_ImplSDL3_CreateWindow@@YAXPEAUImGuiViewport@@@Z)
+main.obj : error LNK2001: unresolved external symbol SDL_GL_SetAttribute
+Core.lib(Window.obj) : error LNK2001: unresolved external symbol SDL_GL_SetAttribute
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GL_CreateContext referenced in function "void __cdecl ImGui_ImplSDL3_CreateWindow(struct ImGuiViewport *)" (?ImGui_ImplSDL3_CreateWindow@@YAXPEAUImGuiViewport@@@Z)
+main.obj : error LNK2001: unresolved external symbol SDL_GL_CreateContext
+Core.lib(Window.obj) : error LNK2001: unresolved external symbol SDL_GL_CreateContext
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GL_MakeCurrent referenced in function "void __cdecl ImGui_ImplSDL3_CreateWindow(struct ImGuiViewport *)" (?ImGui_ImplSDL3_CreateWindow@@YAXPEAUImGuiViewport@@@Z)
+main.obj : error LNK2001: unresolved external symbol SDL_GL_MakeCurrent
+Core.lib(Window.obj) : error LNK2001: unresolved external symbol SDL_GL_MakeCurrent
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GL_GetCurrentContext referenced in function "void __cdecl ImGui_ImplSDL3_CreateWindow(struct ImGuiViewport *)" (?ImGui_ImplSDL3_CreateWindow@@YAXPEAUImGuiViewport@@@Z)
+main.obj : error LNK2001: unresolved external symbol SDL_GL_GetCurrentContext
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GL_SetSwapInterval referenced in function "void __cdecl ImGui_ImplSDL3_CreateWindow(struct ImGuiViewport *)" (?ImGui_ImplSDL3_CreateWindow@@YAXPEAUImGuiViewport@@@Z)
+main.obj : error LNK2001: unresolved external symbol SDL_GL_SetSwapInterval
+Core.lib(Window.obj) : error LNK2001: unresolved external symbol SDL_GL_SetSwapInterval
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GL_SwapWindow referenced in function "void __cdecl ImGui_ImplSDL3_SwapBuffers(struct ImGuiViewport *,void *)" (?ImGui_ImplSDL3_SwapBuffers@@YAXPEAUImGuiViewport@@PEAX@Z)
+main.obj : error LNK2001: unresolved external symbol SDL_GL_SwapWindow
+Core.lib(Core.obj) : error LNK2001: unresolved external symbol SDL_GL_SwapWindow
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GL_DestroyContext referenced in function "void __cdecl ImGui_ImplSDL3_DestroyWindow(struct ImGuiViewport *)" (?ImGui_ImplSDL3_DestroyWindow@@YAXPEAUImGuiViewport@@@Z)
+main.obj : error LNK2001: unresolved external symbol SDL_GL_DestroyContext
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetGamepads referenced in function "void __cdecl ImGui_ImplSDL3_UpdateGamepads(void)" (?ImGui_ImplSDL3_UpdateGamepads@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_OpenGamepad referenced in function "void __cdecl ImGui_ImplSDL3_UpdateGamepads(void)" (?ImGui_ImplSDL3_UpdateGamepads@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetGamepadAxis referenced in function "void __cdecl ImGui_ImplSDL3_UpdateGamepadAnalog(struct ImGui_ImplSDL3_Data *,struct ImGuiIO &,enum ImGuiKey,enum SDL_GamepadAxis,float,float)" (?ImGui_ImplSDL3_UpdateGamepadAnalog@@YAXPEAUImGui_ImplSDL3_Data@@AEAUImGuiIO@@W4ImGuiKey@@W4SDL_GamepadAxis@@MM@Z)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetGamepadButton referenced in function "void __cdecl ImGui_ImplSDL3_UpdateGamepads(void)" (?ImGui_ImplSDL3_UpdateGamepads@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_CloseGamepad referenced in function "void __cdecl ImGui_ImplSDL3_CloseGamepads(void)" (?ImGui_ImplSDL3_CloseGamepads@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetKeyboardFocus referenced in function "void __cdecl ImGui_ImplSDL3_UpdateIme(void)" (?ImGui_ImplSDL3_UpdateIme@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_StartTextInput referenced in function "void __cdecl ImGui_ImplSDL3_UpdateIme(void)" (?ImGui_ImplSDL3_UpdateIme@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_TextInputActive referenced in function "void __cdecl ImGui_ImplSDL3_UpdateIme(void)" (?ImGui_ImplSDL3_UpdateIme@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_StopTextInput referenced in function "void __cdecl ImGui_ImplSDL3_UpdateIme(void)" (?ImGui_ImplSDL3_UpdateIme@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_SetTextInputArea referenced in function "void __cdecl ImGui_ImplSDL3_UpdateIme(void)" (?ImGui_ImplSDL3_UpdateIme@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetMouseFocus referenced in function "void __cdecl ImGui_ImplSDL3_UpdateMouseData(void)" (?ImGui_ImplSDL3_UpdateMouseData@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetGlobalMouseState referenced in function "void __cdecl ImGui_ImplSDL3_UpdateMouseData(void)" (?ImGui_ImplSDL3_UpdateMouseData@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_WarpMouseInWindow referenced in function "void __cdecl ImGui_ImplSDL3_UpdateMouseData(void)" (?ImGui_ImplSDL3_UpdateMouseData@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_WarpMouseGlobal referenced in function "void __cdecl ImGui_ImplSDL3_UpdateMouseData(void)" (?ImGui_ImplSDL3_UpdateMouseData@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetWindowRelativeMouseMode referenced in function "void __cdecl ImGui_ImplSDL3_UpdateMouseData(void)" (?ImGui_ImplSDL3_UpdateMouseData@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_CaptureMouse referenced in function "void __cdecl ImGui_ImplSDL3_SetMouseCaptureMode(enum ImGui_ImplSDL3_MouseCaptureMode)" (?ImGui_ImplSDL3_SetMouseCaptureMode@@YAXW4ImGui_ImplSDL3_MouseCaptureMode@@@Z)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_CreateSystemCursor referenced in function "bool __cdecl ImGui_ImplSDL3_Init(struct SDL_Window *,struct SDL_Renderer *,void *)" (?ImGui_ImplSDL3_Init@@YA_NPEAUSDL_Window@@PEAUSDL_Renderer@@PEAX@Z)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_SetCursor referenced in function "void __cdecl ImGui_ImplSDL3_NewFrame(void)" (?ImGui_ImplSDL3_NewFrame@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_DestroyCursor referenced in function "void __cdecl ImGui_ImplSDL3_Shutdown(void)" (?ImGui_ImplSDL3_Shutdown@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_ShowCursor referenced in function "void __cdecl ImGui_ImplSDL3_NewFrame(void)" (?ImGui_ImplSDL3_NewFrame@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_HideCursor referenced in function "void __cdecl ImGui_ImplSDL3_NewFrame(void)" (?ImGui_ImplSDL3_NewFrame@@YAXXZ)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_SetHint referenced in function "bool __cdecl ImGui_ImplSDL3_Init(struct SDL_Window *,struct SDL_Renderer *,void *)" (?ImGui_ImplSDL3_Init@@YA_NPEAUSDL_Window@@PEAUSDL_Renderer@@PEAX@Z)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_OpenURL referenced in function "public: static __cdecl `bool __cdecl ImGui_ImplSDL3_Init(struct SDL_Window *,struct SDL_Renderer *,void *)'::`2'::<lambda_1>::<lambda_invoker_cdecl>(struct ImGuiContext *,char const *)" (?<lambda_invoker_cdecl>@<lambda_1>@?1??ImGui_ImplSDL3_Init@@YA_NPEAUSDL_Window@@PEAUSDL_Renderer@@PEAX@Z@SA@PEAUImGuiContext@@PEBD@Z)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetPerformanceCounter referenced in function "void __cdecl ImGui_ImplSDL3_NewFrame(void)" (?ImGui_ImplSDL3_NewFrame@@YAXXZ)
+Core.lib(TimeManager.obj) : error LNK2001: unresolved external symbol SDL_GetPerformanceCounter
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetPerformanceFrequency referenced in function "void __cdecl ImGui_ImplSDL3_NewFrame(void)" (?ImGui_ImplSDL3_NewFrame@@YAXXZ)
+Core.lib(TimeManager.obj) : error LNK2001: unresolved external symbol SDL_GetPerformanceFrequency
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_GetVersion referenced in function "bool __cdecl ImGui_ImplSDL3_Init(struct SDL_Window *,struct SDL_Renderer *,void *)" (?ImGui_ImplSDL3_Init@@YA_NPEAUSDL_Window@@PEAUSDL_Renderer@@PEAX@Z)
+imgui_impl_sdl3.obj : error LNK2019: unresolved external symbol SDL_Vulkan_CreateSurface referenced in function "int __cdecl ImGui_ImplSDL3_CreateVkSurface(struct ImGuiViewport *,unsigned __int64,void const *,unsigned __int64 *)" (?ImGui_ImplSDL3_CreateVkSurface@@YAHPEAUImGuiViewport@@_KPEBXPEA_K@Z)
+main.obj : error LNK2019: unresolved external symbol SDL_GetError referenced in function main
+Core.lib(Core.obj) : error LNK2001: unresolved external symbol SDL_GetError
+Core.lib(Window.obj) : error LNK2001: unresolved external symbol SDL_GetError
+main.obj : error LNK2019: unresolved external symbol SDL_GetPrimaryDisplay referenced in function main
+main.obj : error LNK2019: unresolved external symbol SDL_GL_GetProcAddress referenced in function main
+Core.lib(Window.obj) : error LNK2001: unresolved external symbol SDL_GL_GetProcAddress
+main.obj : error LNK2019: unresolved external symbol SDL_GL_GetCurrentWindow referenced in function main
+main.obj : error LNK2019: unresolved external symbol SDL_PollEvent referenced in function main
+Core.lib(Core.obj) : error LNK2001: unresolved external symbol SDL_PollEvent
+main.obj : error LNK2019: unresolved external symbol SDL_Init referenced in function main
+Core.lib(Window.obj) : error LNK2001: unresolved external symbol SDL_Init
+main.obj : error LNK2019: unresolved external symbol SDL_Quit referenced in function main
+main.obj : error LNK2019: unresolved external symbol SDL_Delay referenced in function main
+Core.lib(Window.obj) : error LNK2019: unresolved external symbol SDL_GetWindowTitle referenced in function "public: class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl Quark::Window::getTitle(void)" (?getTitle@Window@Quark@@QEAA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ)
+Core.lib(Window.obj) : error LNK2019: unresolved external symbol SDL_HideWindow referenced in function "public: void __cdecl Quark::Window::hide(void)" (?hide@Window@Quark@@QEAAXXZ)
+Core.lib(Scripting.obj) : error LNK2019: unresolved external symbol __imp_get_hostfxr_path referenced in function "public: bool __cdecl Quark::ScriptsManager::load_hostfxr(wchar_t const *)" (?load_hostfxr@ScriptsManager@Quark@@QEAA_NPEB_W@Z)
+C:\Projects\Project17\src\editor\src\editor\..\..\..\..\build\bin\Debug-windows-x86_64\editor\Editor.exe : fatal error LNK1120: 71 unresolved externals

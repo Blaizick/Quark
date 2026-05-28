@@ -1,0 +1,5 @@
+C:/Projects/Project17/build/CMakeFiles/ALL_BUILD.dir
+C:/Projects/Project17/build/CMakeFiles/ZERO_CHECK.dir
+C:/Projects/Project17/build/src/core/CMakeFiles/core.dir
+C:/Projects/Project17/build/src/sandbox/CMakeFiles/sandbox.dir
+C:/Projects/Project17/build/src/editor/CMakeFiles/editor.dir

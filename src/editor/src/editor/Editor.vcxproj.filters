@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="lib">
+      <UniqueIdentifier>{3C8C880B-A895-887C-3111-9F7C9D19947C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="lib\imgui">
+      <UniqueIdentifier>{A6D6B3EA-1241-6861-5B7F-1907C72846B6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="lib\imgui\backends">
+      <UniqueIdentifier>{902BD405-7C0F-955B-E56F-8FAED1727FDD}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="lib\imgui\misc">
+      <UniqueIdentifier>{41015249-2DCF-454F-1663-B67502D021B4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="lib\imgui\misc\cpp">
+      <UniqueIdentifier>{93331EB9-7F17-DF0E-E877-D961D47AC990}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="panels">
+      <UniqueIdentifier>{C8213A14-B4C3-64EA-9D7E-783E89BFEB3A}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\QuarkEditor.h" />
+    <ClInclude Include="..\..\panels\GameViewportPanel.h">
+      <Filter>panels</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\panels\InspectorPanel.h">
+      <Filter>panels</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\panels\SceneHierarchyPanel.h">
+      <Filter>panels</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\..\lib\imgui\backends\imgui_impl_opengl3.cpp">
+      <Filter>lib\imgui\backends</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\lib\imgui\backends\imgui_impl_sdl3.cpp">
+      <Filter>lib\imgui\backends</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\lib\imgui\imgui.cpp">
+      <Filter>lib\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\lib\imgui\imgui_demo.cpp">
+      <Filter>lib\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\lib\imgui\imgui_draw.cpp">
+      <Filter>lib\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\lib\imgui\imgui_tables.cpp">
+      <Filter>lib\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\lib\imgui\imgui_widgets.cpp">
+      <Filter>lib\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\lib\imgui\misc\cpp\imgui_stdlib.cpp">
+      <Filter>lib\imgui\misc\cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\QuarkEditor.cpp" />
+    <ClCompile Include="..\..\main.cpp" />
+    <ClCompile Include="..\..\panels\GameViewportPanel.cpp">
+      <Filter>panels</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\panels\InspectorPanel.cpp">
+      <Filter>panels</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\panels\SceneHierarchyPanel.cpp">
+      <Filter>panels</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

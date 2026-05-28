@@ -1,0 +1,15 @@
+C:\Projects\Project17\lib\glad\src\glad.c;C:\Projects\Project17\build\obj\Debug-windows-x86_64\core\glad.obj
+C:\Projects\Project17\lib\stb\src\stb.cpp;C:\Projects\Project17\build\obj\Debug-windows-x86_64\core\stb.obj
+C:\Projects\Project17\src\core\Core.cpp;C:\Projects\Project17\build\obj\Debug-windows-x86_64\core\Core.obj
+C:\Projects\Project17\src\core\TimeManager.cpp;C:\Projects\Project17\build\obj\Debug-windows-x86_64\core\TimeManager.obj
+C:\Projects\Project17\src\core\Window.cpp;C:\Projects\Project17\build\obj\Debug-windows-x86_64\core\Window.obj
+C:\Projects\Project17\src\core\debug\Logging.cpp;C:\Projects\Project17\build\obj\Debug-windows-x86_64\core\Logging.obj
+C:\Projects\Project17\src\core\gl\Framebuffer.cpp;C:\Projects\Project17\build\obj\Debug-windows-x86_64\core\Framebuffer.obj
+C:\Projects\Project17\src\core\gl\GLFramebuffer.cpp;C:\Projects\Project17\build\obj\Debug-windows-x86_64\core\GLFramebuffer.obj
+C:\Projects\Project17\src\core\graphics\Camera.cpp;C:\Projects\Project17\build\obj\Debug-windows-x86_64\core\Camera.obj
+C:\Projects\Project17\src\core\graphics\Renderer.cpp;C:\Projects\Project17\build\obj\Debug-windows-x86_64\core\Renderer.obj
+C:\Projects\Project17\src\core\scene\Component.cpp;C:\Projects\Project17\build\obj\Debug-windows-x86_64\core\Component.obj
+C:\Projects\Project17\src\core\scene\GameObject.cpp;C:\Projects\Project17\build\obj\Debug-windows-x86_64\core\GameObject.obj
+C:\Projects\Project17\src\core\scene\Scene.cpp;C:\Projects\Project17\build\obj\Debug-windows-x86_64\core\Scene.obj
+C:\Projects\Project17\src\core\scripting\Scripting.cpp;C:\Projects\Project17\build\obj\Debug-windows-x86_64\core\Scripting.obj
+C:\Projects\Project17\src\core\structs\Color.cpp;C:\Projects\Project17\build\obj\Debug-windows-x86_64\core\Color.obj

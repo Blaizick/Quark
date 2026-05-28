@@ -1,0 +1,11 @@
+/run/media/blaizi/EEC2E6A3C2E66EF1/Projects/Project17/src/cs/CsClassLib/bin/Debug/net10.0/CsClassLib.deps.json
+/run/media/blaizi/EEC2E6A3C2E66EF1/Projects/Project17/src/cs/CsClassLib/bin/Debug/net10.0/CsClassLib.dll
+/run/media/blaizi/EEC2E6A3C2E66EF1/Projects/Project17/src/cs/CsClassLib/bin/Debug/net10.0/CsClassLib.pdb
+/run/media/blaizi/EEC2E6A3C2E66EF1/Projects/Project17/src/cs/CsClassLib/obj/Debug/net10.0/CsClassLib.GeneratedMSBuildEditorConfig.editorconfig
+/run/media/blaizi/EEC2E6A3C2E66EF1/Projects/Project17/src/cs/CsClassLib/obj/Debug/net10.0/CsClassLib.AssemblyInfoInputs.cache
+/run/media/blaizi/EEC2E6A3C2E66EF1/Projects/Project17/src/cs/CsClassLib/obj/Debug/net10.0/CsClassLib.AssemblyInfo.cs
+/run/media/blaizi/EEC2E6A3C2E66EF1/Projects/Project17/src/cs/CsClassLib/obj/Debug/net10.0/CsClassLib.csproj.CoreCompileInputs.cache
+/run/media/blaizi/EEC2E6A3C2E66EF1/Projects/Project17/src/cs/CsClassLib/obj/Debug/net10.0/CsClassLib.dll
+/run/media/blaizi/EEC2E6A3C2E66EF1/Projects/Project17/src/cs/CsClassLib/obj/Debug/net10.0/refint/CsClassLib.dll
+/run/media/blaizi/EEC2E6A3C2E66EF1/Projects/Project17/src/cs/CsClassLib/obj/Debug/net10.0/CsClassLib.pdb
+/run/media/blaizi/EEC2E6A3C2E66EF1/Projects/Project17/src/cs/CsClassLib/obj/Debug/net10.0/ref/CsClassLib.dll
