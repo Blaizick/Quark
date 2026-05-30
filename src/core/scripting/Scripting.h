@@ -77,6 +77,10 @@ namespace Quark {
         using MonoBehaviour_CallUpdateFn = void(*)(void* gcHandlePtr);
         using MonoBehaviour_CallOnDestroyFn = void(*)(void* gcHandlePtr);
 
+        using GameObject_CreateInstanceFn = void*(*)(uint32_t id);
+
+        using Component_CreateInstanceFn = void*(*)(uint32_t gameObjectId, uint32_t componentId);
+
 
         Sandbox_InitFn Sandbox_Init;
         Sandbox_UpdateFn Sandbox_Update;
@@ -85,14 +89,16 @@ namespace Quark {
         Reflection_GetAllMonoBehaviourTypesFn Reflection_GetAllMonoBehaviourTypes;
         Reflection_GetTypeNameFn Reflection_GetTypeName;
 
-        GetTestStructFn GetTestStruct;
-
         Core_CreateObjectByIdFn Core_CreateObjectById;
         Core_FreeObjectFn Core_FreeObject;
 
         MonoBehaviour_CallStartFn MonoBehaviour_CallStart;
         MonoBehaviour_CallUpdateFn MonoBehaviour_CallUpdate;
         MonoBehaviour_CallOnDestroyFn MonoBehaviour_CallOnDestroy;
+
+        GameObject_CreateInstanceFn GameObject_CreateInstance;
+        
+        Component_CreateInstanceFn Component_CreateInstance;
     };
 
     using quarkInitFn = void(*)(ManagedCallbacks*, int32_t*, const void**, int32_t);
@@ -112,7 +118,7 @@ namespace Quark {
         ManagedCallbacks managedCallbacks;
 
         std::shared_ptr<MonoReflectionManager> monoReflectionManager = std::make_shared<MonoReflectionManager>();
-        std::vector<uint32_t> monoBehaviourTypes;
+        std::vector<uint32_t> monoTypes;
 
         bool load_hostfxr(const char_t *app);
         load_assembly_and_get_function_pointer_fn get_dotnet_load_assembly(const char_t *assembly);
@@ -143,10 +149,41 @@ namespace Quark {
             return TestStruct{Core::instance->objectManager->add<TestStruct>().id};
         }
 
-        static uint32_t GameObject_Create() {
-            return (uint32_t)Core::instance->sceneManager->scene->createGameObject().entity;
+        static void* GameObject_Create() {
+            auto scriptsManager = Core::instance->scriptsManager;
+            auto sceneManager = Core::instance->sceneManager;
+
+            auto id = (uint32_t)sceneManager->scene->createGameObject().entity;
+            auto gcHandlePtr = scriptsManager->managedCallbacks.GameObject_CreateInstance(id);
+
+            sceneManager->scene->monoCachedObjects->cachedGameObjects[id] = MonoObjectWrapper(gcHandlePtr);
+            
+            return gcHandlePtr;
+        }
+        static void* GameObject_Get(uint32_t id){
+            auto scene = Core::instance->sceneManager->scene.get();
+            auto it = scene->monoCachedObjects->cachedGameObjects.find(id);
+            if (it == scene->monoCachedObjects->cachedGameObjects.end()){
+                Log::error("Cant find GameObject with id %d", id);
+                return nullptr;
+            }
+            return it->second.gcHandlePtr;
         }
         static void GameObject_Destroy(uint32_t id) {
+            auto scriptsManager = Core::instance->scriptsManager;
+            auto sceneManager = Core::instance->sceneManager;
+
+            for (auto i : scriptsManager->monoTypes) {
+                auto& storage = sceneManager->scene->registry.storage<MonoBehaviourWrapperComponent>(i);
+                for (auto& j : storage) {
+                    scriptsManager->managedCallbacks.MonoBehaviour_CallOnDestroy(j.gcHandlePtr);
+                }
+            }
+            //TODO Cache destroy calls to end of frame
+
+            scriptsManager->managedCallbacks.Core_FreeObject(GameObject_Get(id));
+            sceneManager->scene->monoCachedObjects->cachedGameObjects.erase(id);
+        
             Core::instance->sceneManager->scene->destroyGameObject(GameObject((entt::entity)id, Core::instance->sceneManager->scene.get()));
         }
 
@@ -176,53 +213,112 @@ namespace Quark {
             return GameObject((entt::entity)id, Core::instance->sceneManager->scene.get()).getComponent<TransformComponent>().rotation;
         }
 
-        static void* MonoBehaviour_Create(uint32_t gameObjectId, uint32_t componentTypeId) {
-            auto scriptsManager = Core::instance->scriptsManager.get();
-            auto sceneManager = Core::instance->sceneManager.get();
-            void* gcHandlePtr = scriptsManager->managedCallbacks.Core_CreateObjectById(componentTypeId);
-            auto& storage = sceneManager->scene->registry.storage<MonoBehaviourWrapperComponent>(componentTypeId);
-            storage.emplace((entt::entity)gameObjectId, gcHandlePtr);
-            scriptsManager->managedCallbacks.MonoBehaviour_CallStart(gcHandlePtr);
-            // auto it = std::find(sceneManager->scene->registeredMonoBehaviourTypeIds.begin(), sceneManager->scene->registeredMonoBehaviourTypeIds.end(), componentTypeId);
-            // if (it == sceneManager->scene->registeredMonoBehaviourTypeIds.end()) {
-                // sceneManager->scene->registeredMonoBehaviourTypeIds.push_back(componentTypeId);
-            // }
+        // static void* MonoBehaviour_Add(uint32_t gameObjectId, uint32_t componentTypeId) {
+        //     auto scriptsManager = Core::instance->scriptsManager.get();
+        //     auto sceneManager = Core::instance->sceneManager.get();
+        //     void* gcHandlePtr = scriptsManager->managedCallbacks.Core_CreateObjectById(componentTypeId);
+        //     auto& storage = sceneManager->scene->registry.storage<MonoBehaviourWrapperComponent>(componentTypeId);
+        //     storage.emplace((entt::entity)gameObjectId, gcHandlePtr);
+        //     // auto it = std::find(sceneManager->scene->registeredMonoBehaviourTypeIds.begin(), sceneManager->scene->registeredMonoBehaviourTypeIds.end(), componentTypeId);
+        //     // if (it == sceneManager->scene->registeredMonoBehaviourTypeIds.end()) {
+        //         // sceneManager->scene->registeredMonoBehaviourTypeIds.push_back(componentTypeId);
+        //     // }
+        //     sceneManager->scene->monoCachedObjects->cachedComponents[MonoComponentSignature(gameObjectId, componentTypeId)] = MonoObjectWrapper(gcHandlePtr);
+        //     return gcHandlePtr;
+        // }
+        // static void MonoBehaviour_Remove(uint32_t gameObjectId, uint32_t componentTypeId) {
+        //     auto scriptsManager = Core::instance->scriptsManager.get();
+        //     auto sceneManager = Core::instance->sceneManager.get();
+        //     auto& storage = Core::instance->sceneManager->scene->registry.storage<MonoBehaviourWrapperComponent>(componentTypeId);
+        //     auto& comp = storage.get((entt::entity)gameObjectId);
+        //     // scriptsManager->managedCallbacks.MonoBehaviour_CallOnDestroy(comp.gcHandlePtr);
+        //     scriptsManager->managedCallbacks.Core_FreeObject(comp.gcHandlePtr);
+        //     sceneManager->scene->monoCachedObjects->cachedComponents.erase(MonoComponentSignature(gameObjectId, componentTypeId));
+        //     // sceneManager->scene->monoCachedObjects->cachedComponents[MonoComponentSignature(gameObjectId, componentTypeId)] = MonoObjectWrapper(gcHandlePtr);
+        //     storage.remove((entt::entity)gameObjectId);
+        // }
+        // static void* MonoBehaviour_Get(uint32_t gameObjectId, uint32_t componentTypeId) {
+        //     return Core::instance->sceneManager->scene->registry.storage<MonoBehaviourWrapperComponent>(componentTypeId).get((entt::entity)gameObjectId).gcHandlePtr;
+        // }
+        // static bool MonoBehaviour_Has(uint32_t gameObjectId, uint32_t componentTypeId) {
+        //     return Core::instance->sceneManager->scene->registry.storage<MonoBehaviourWrapperComponent>(componentTypeId).contains((entt::entity)gameObjectId);
+        // }
+
+        // static void NativeComponent_Add(uint32_t gameObjectId, uint32_t componentId) {
+        //     auto scriptsManager = Core::instance->scriptsManager;
+        //     auto sceneManager = Core::instance->sceneManager;
+
+        //     scriptsManager->monoReflectionManager->nativeFunctionsMap[componentId].addFn(gameObjectId);
+        // }
+        // static void NativeComponent_Remove(uint32_t gameObjectId, uint32_t componentId) {
+        //     auto scriptsManager = Core::instance->scriptsManager;
+        //     auto sceneManager = Core::instance->sceneManager;
+            
+        //     auto monoComponentSignature = MonoComponentSignature(gameObjectId, componentId);
+        //     scriptsManager->managedCallbacks.Core_FreeObject(sceneManager->scene->monoCachedObjects->cachedComponents[monoComponentSignature].gcHandlePtr);
+        //     sceneManager->scene->monoCachedObjects->cachedComponents.erase(monoComponentSignature);
+
+        //     scriptsManager->monoReflectionManager->nativeFunctionsMap[componentId].removeFn(gameObjectId);
+        // }
+        // static bool NativeComponent_Has(uint32_t gameObjectId, uint32_t componentId) {
+        //     return Core::instance->scriptsManager->monoReflectionManager->nativeFunctionsMap[componentId].hasFn(gameObjectId);
+        // }
+
+        // static void Component_Register(uint32_t gameObjectId, uint32_t componentId, void* gcHandlePtr){
+        //     Core::instance->sceneManager->scene->monoCachedObjects->cachedComponents[MonoComponentSignature(gameObjectId, componentId)] = MonoObjectWrapper(gcHandlePtr);
+        // }
+        // static void Component_Unregister(uint32_t gameObjectId, uint32_t componentId){
+        //     Core::instance->sceneManager->scene->monoCachedObjects->cachedComponents.erase(MonoComponentSignature(gameObjectId, componentId));
+        // }
+
+        static void* Component_Add(uint32_t gameObjectId, uint32_t componentTypeId) {
+            auto scriptsManager = Core::instance->scriptsManager;
+            auto sceneManager = Core::instance->sceneManager;
+
+            auto gcHandlePtr = scriptsManager->managedCallbacks.Component_CreateInstance(gameObjectId, componentTypeId);
+            sceneManager->scene->monoCachedObjects->cachedComponents[MonoComponentSignature(gameObjectId, componentTypeId)] = MonoObjectWrapper(gcHandlePtr);
+
+            if (scriptsManager->monoReflectionManager->isNativeComponent(componentTypeId)) {
+                scriptsManager->monoReflectionManager->nativeFunctionsMap[componentTypeId].addFn(gameObjectId);
+            }
+            else{
+                sceneManager->scene->registry.storage<MonoBehaviourWrapperComponent>(componentTypeId).emplace((entt::entity)gameObjectId, gcHandlePtr);
+                scriptsManager->managedCallbacks.MonoBehaviour_CallStart(gcHandlePtr);
+            }
+
             return gcHandlePtr;
         }
-        static void MonoBehaviour_Destroy(uint32_t gameObjectId, uint32_t componentTypeId) {
-            auto scriptsManager = Core::instance->scriptsManager.get();
-            auto& storage = Core::instance->sceneManager->scene->registry.storage<MonoBehaviourWrapperComponent>(componentTypeId);
-            auto& comp = storage.get((entt::entity)gameObjectId);
-            scriptsManager->managedCallbacks.MonoBehaviour_CallOnDestroy(comp.gcHandlePtr);
-            scriptsManager->managedCallbacks.Core_FreeObject(comp.gcHandlePtr);
-            storage.remove((entt::entity)gameObjectId);
-        }
-        static void* MonoBehaviour_Get(uint32_t gameObjectId, uint32_t componentTypeId) {
-            return Core::instance->sceneManager->scene->registry.storage<MonoBehaviourWrapperComponent>(componentTypeId).get((entt::entity)gameObjectId).gcHandlePtr;
-        }
-        static bool MonoBehaviour_Has(uint32_t gameObjectId, uint32_t componentTypeId) {
-            return Core::instance->sceneManager->scene->registry.storage<MonoBehaviourWrapperComponent>(componentTypeId).contains((entt::entity)gameObjectId);
-        }
-
-        static void NativeComponent_Add(uint32_t gameObjectId, uint32_t componentId) {
+        static void Component_Remove(uint32_t gameObjectId, uint32_t componentTypeId) {
             auto scriptsManager = Core::instance->scriptsManager;
-            auto it = scriptsManager
-                ->monoReflectionManager
-                ->nativeFunctionsMap.find(componentId);
-            Q_ASSERT(it != scriptsManager
-                ->monoReflectionManager
-                ->nativeFunctionsMap.end(), "Component not registered!");
-            Q_ASSERT(it->second.addFn, "Component not registered!");
-            it->second.addFn(gameObjectId);
+            auto sceneManager = Core::instance->sceneManager;
+
+            auto monoComponentSignature = MonoComponentSignature(gameObjectId, componentTypeId);
+            auto gcHandlePtr = sceneManager->scene->monoCachedObjects->cachedComponents[monoComponentSignature].gcHandlePtr;
+
+            if (scriptsManager->monoReflectionManager->isNativeComponent(componentTypeId)) {
+                scriptsManager->monoReflectionManager->nativeFunctionsMap[componentTypeId].removeFn(gameObjectId);
+            }
+            else{
+                scriptsManager->managedCallbacks.MonoBehaviour_CallOnDestroy(gcHandlePtr);
+                sceneManager->scene->registry.storage<MonoBehaviourWrapperComponent>(componentTypeId).remove((entt::entity)gameObjectId);
+            }
+
+            scriptsManager->managedCallbacks.Core_FreeObject(gcHandlePtr);
+            sceneManager->scene->monoCachedObjects->cachedComponents.erase(monoComponentSignature);
         }
-        static void NativeComponent_Remove(uint32_t gameObjectId, uint32_t componentId) {
-            Core::instance->scriptsManager->monoReflectionManager->nativeFunctionsMap[componentId].removeFn(gameObjectId);
+        static void* Component_Get(uint32_t gameObjectId, uint32_t componentId){
+            auto it = Core::instance->sceneManager->scene->monoCachedObjects->cachedComponents.find(MonoComponentSignature(gameObjectId, componentId));
+            if (it == Core::instance->sceneManager->scene->monoCachedObjects->cachedComponents.end()) {
+                Log::error("Cant find component with id %d for GameObject with id %d", componentId, gameObjectId);
+                return nullptr;
+            }
+            return it->second.gcHandlePtr;
         }
-        static bool NativeComponent_Has(uint32_t gameObjectId, uint32_t componentId) {
-            return Core::instance->scriptsManager->monoReflectionManager->nativeFunctionsMap[componentId].hasFn(gameObjectId);
+        static bool Component_Has(uint32_t gameObjectId, uint32_t componentId){
+            return Core::instance->sceneManager->scene->monoCachedObjects->cachedComponents.contains(MonoComponentSignature(gameObjectId, componentId));
         }
 
-        std::vector<uint32_t> getAllMonoBehaviourTypes() {
+        std::vector<uint32_t> getAllMonoTypes() {
             int size;
             uint32_t* ptr = managedCallbacks.Reflection_GetAllMonoBehaviourTypes(&size);
             std::vector<uint32_t> result = std::vector(ptr, ptr + size);
@@ -261,7 +357,16 @@ namespace Quark {
             return GameObject((entt::entity)goId, Core::instance->sceneManager->scene.get()).getComponent<SpriteRendererComponent>().color;
         }
 
-        const void* unmanagedCallbacks[32] {
+        static void NameComponent_SetName(uint32_t goId, NativeString* nStr){
+            auto str = NativeString::CreateStandartString(nStr);
+            GameObject((entt::entity)goId, Core::instance->sceneManager->scene.get()).getComponent<NameComponent>().name = str;
+        }
+        static NativeString* NameComponent_GetName(uint32_t goId){
+            auto str = GameObject((entt::entity)goId, Core::instance->sceneManager->scene.get()).getComponent<NameComponent>().name;
+            return NativeString::CreateFromStandartString(str);
+        }
+
+        const void* unmanagedCallbacks[31] = {
             (void*)Log_InfoNativeStringFormatted,
             (void*)Log_WarningNativeStringFormatted,
             (void*)Log_ErrorNativeStringFormatted,
@@ -273,10 +378,9 @@ namespace Quark {
             (void*)Allocate,
             (void*)Free,
 
-            (void*)PushTestStruct,
-
             (void*)GameObject_Create,
             (void*)GameObject_Destroy,
+            (void*)GameObject_Get,
 
             (void*)Transform_SetPosition,
             (void*)Transform_SetSize,
@@ -285,14 +389,21 @@ namespace Quark {
             (void*)Transform_GetSize,
             (void*)Transform_GetRotation,
 
-            (void*)MonoBehaviour_Create,
-            (void*)MonoBehaviour_Destroy,
-            (void*)MonoBehaviour_Get,
-            (void*)MonoBehaviour_Has,
+            // (void*)MonoBehaviour_Add,
+            // (void*)MonoBehaviour_Remove,
+            // (void*)MonoBehaviour_Get,
+            // (void*)MonoBehaviour_Has,
 
-            (void*)NativeComponent_Add,
-            (void*)NativeComponent_Remove,
-            (void*)NativeComponent_Has,
+            // (void*)NativeComponent_Add,
+            // (void*)NativeComponent_Remove,
+            // (void*)NativeComponent_Has,
+
+            (void*)Component_Add,
+            (void*)Component_Remove,
+            (void*)Component_Has,
+            // (void*)Component_Register,
+            // (void*)Component_Unregister,
+            (void*)Component_Get,
 
             (void*)ScriptsManager::Texture_Load,
 
@@ -300,10 +411,13 @@ namespace Quark {
             (void*)ScriptsManager::Sprite_SetTexture,
             (void*)ScriptsManager::Sprite_GetTexture,
 
-            (void*)ScriptsManager::SpriteRendererComponent_SetSprite,
-            (void*)ScriptsManager::SpriteRendererComponent_SetColor,
-            (void*)ScriptsManager::SpriteRendererComponent_GetSprite,
-            (void*)ScriptsManager::SpriteRendererComponent_GetColor,
+            (void*)SpriteRendererComponent_SetSprite,
+            (void*)SpriteRendererComponent_SetColor,
+            (void*)SpriteRendererComponent_GetSprite,
+            (void*)SpriteRendererComponent_GetColor,
+
+            (void*)NameComponent_SetName,
+            (void*)NameComponent_GetName,
         };
 
         const void** getInteropUnmanagedCallbacks(int32_t& size){
@@ -312,7 +426,7 @@ namespace Quark {
         }
 
         void init(){
-            monoReflectionManager->registerNativeComponent(0,
+            monoReflectionManager->registerNativeComponent<TransformComponent>(0,
             NativeComponentReflectFunctions(
                 [](uint32_t gameObjectId) {
                     Core::instance->sceneManager->scene->registry.emplace<TransformComponent>((entt::entity)gameObjectId);
@@ -323,7 +437,7 @@ namespace Quark {
                 [](uint32_t gameObjectId) {
                     return Core::instance->sceneManager->scene->registry.any_of<TransformComponent>((entt::entity)gameObjectId);
                 }));
-            monoReflectionManager->registerNativeComponent(1,
+            monoReflectionManager->registerNativeComponent<SpriteRendererComponent>(1,
             NativeComponentReflectFunctions(
                 [](uint32_t gameObjectId) {
                     Core::instance->sceneManager->scene->registry.emplace<SpriteRendererComponent>((entt::entity)gameObjectId);
@@ -334,6 +448,19 @@ namespace Quark {
                 [](uint32_t gameObjectId) {
                     return Core::instance->sceneManager->scene->registry.any_of<SpriteRendererComponent>((entt::entity)gameObjectId);
                 }));
+            monoReflectionManager->registerNativeComponent<NameComponent>(2,
+            NativeComponentReflectFunctions(
+                [](uint32_t gameObjectId) {
+                    Core::instance->sceneManager->scene->registry.emplace<NameComponent>((entt::entity)gameObjectId);
+                },
+                [](uint32_t gameObjectId) {
+                    Core::instance->sceneManager->scene->registry.remove<NameComponent>((entt::entity)gameObjectId);
+                },
+                [](uint32_t gameObjectId) {
+                    return Core::instance->sceneManager->scene->registry.any_of<NameComponent>((entt::entity)gameObjectId);
+                }));
+            monoReflectionManager->nativeComponntsRangeMin = 0;
+            monoReflectionManager->nativeComponntsRangeMax = 3;
 
             Q_ASSERT(load_hostfxr(nullptr), "Fxr: load_hostfxr!");
 
@@ -364,16 +491,15 @@ namespace Quark {
                 return;
             }
 
-            managedCallbacks.Sandbox_Init();
-            monoBehaviourTypes = getAllMonoBehaviourTypes();
+            monoTypes = getAllMonoTypes();
 
-            Log::info("C++: %d", managedCallbacks.GetTestStruct().a);
+            managedCallbacks.Sandbox_Init();
         }
 
         void update(){
             managedCallbacks.Sandbox_Update();
 
-            for (auto i : monoBehaviourTypes) {
+            for (auto i : monoTypes) {
                 auto& storage = Core::instance->sceneManager->scene->registry.storage<MonoBehaviourWrapperComponent>(i);
                 for (auto& j : storage) {
                     managedCallbacks.MonoBehaviour_CallUpdate(j.gcHandlePtr);

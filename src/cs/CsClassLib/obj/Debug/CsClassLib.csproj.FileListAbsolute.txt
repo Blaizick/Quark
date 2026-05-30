@@ -24,3 +24,4 @@ C:\Projects\Project17\src\cs\CsClassLib\obj\Debug\refint\CsClassLib.dll
 C:\Projects\Project17\src\cs\CsClassLib\obj\Debug\CsClassLib.pdb
 C:\Projects\Project17\src\cs\CsClassLib\obj\Debug\CsClassLib.genruntimeconfig.cache
 C:\Projects\Project17\src\cs\CsClassLib\obj\Debug\ref\CsClassLib.dll
+C:\Projects\Project17\src\cs\CsClassLib\obj\Debug\CsClassLib.sourcelink.json

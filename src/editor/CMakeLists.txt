@@ -24,3 +24,37 @@ target_link_libraries(editor
         PRIVATE core
         PRIVATE sandbox
 )
+
+add_custom_command(
+        TARGET editor POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        ${CMAKE_SOURCE_DIR}/src/cs/CsClassLib/bin/Debug/CsClassLib.runtimeconfig.json
+        $<TARGET_FILE_DIR:editor>
+)
+add_custom_command(
+        TARGET editor POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        ${CMAKE_SOURCE_DIR}/src/cs/CsClassLib/bin/Debug/CsClassLib.dll
+        $<TARGET_FILE_DIR:editor>
+)
+add_custom_command(
+        TARGET editor POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        ${CMAKE_SOURCE_DIR}/assets/image.jpg
+        $<TARGET_FILE_DIR:editor>
+)
+
+if (WIN32)
+ add_custom_command(
+         TARGET editor POST_BUILD
+         COMMAND ${CMAKE_COMMAND} -E copy_if_different
+         ${CMAKE_SOURCE_DIR}/lib/sdl/bin/msvc/SDL3.dll
+         $<TARGET_FILE_DIR:editor>
+ )
+ add_custom_command(
+         TARGET editor POST_BUILD
+         COMMAND ${CMAKE_COMMAND} -E copy_if_different
+         ${CMAKE_SOURCE_DIR}/lib/fxr/bin/windows/nethost.dll
+         $<TARGET_FILE_DIR:editor>
+ )
+endif()

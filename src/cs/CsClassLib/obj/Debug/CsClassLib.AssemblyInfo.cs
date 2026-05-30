@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CsClassLib")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5c68469a815332bdfb85d697460090c2caab0a35")]
 [assembly: System.Reflection.AssemblyProductAttribute("CsClassLib")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CsClassLib")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

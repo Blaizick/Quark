@@ -12,6 +12,8 @@
 #include "core/Sprite.h"
 #include "imgui/imgui.h"
 
+#include "core/scripting/MonoCachedObjects.h"
+
 namespace Quark {
     class GameObject;
     class Renderer;
@@ -22,8 +24,9 @@ namespace Quark {
         Scene(std::shared_ptr<Renderer> renderer) : renderer(std::move(renderer)) {}
         virtual ~Scene() = default;
 
-        std::shared_ptr<Renderer> renderer;
+        std::shared_ptr<Renderer> renderer = nullptr;
         entt::registry registry;
+        std::shared_ptr<MonoCachedObjects> monoCachedObjects = std::make_shared<MonoCachedObjects>();
 
         GameObject createGameObject();
         void destroyGameObject(GameObject go);

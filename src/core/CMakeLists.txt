@@ -18,8 +18,6 @@ add_library(core STATIC
         structs/Color.cpp
         structs/Structs.h
         Window.h
-        scripting/Scripting.h
-        scripting/Scripting.cpp
         Sprite.h
         reflection/Reflection.h
         scene/Scene.h
@@ -36,14 +34,18 @@ add_library(core STATIC
         Window.cpp
         scene/Component.cpp
         scene/Component.h
+        scripting/Scripting.h
+        scripting/Scripting.cpp
         scripting/InteropStructs.h
         scripting/MonoReflectionManager.h
         scripting/MonoBehaviourWrapperComponent.h
+        scripting/MonoCachedObjects.h
+        scripting/MonoObjectWrapper.h
 )
 
 target_include_directories(core PUBLIC
         ${CMAKE_SOURCE_DIR}/src
-        ${CMAKE_SOURCE_DIR}/lib/sdl3/include
+        ${CMAKE_SOURCE_DIR}/lib/sdl/include
         ${CMAKE_SOURCE_DIR}/lib/glm/include
         ${CMAKE_SOURCE_DIR}/lib/glad/include
         ${CMAKE_SOURCE_DIR}/lib
@@ -53,36 +55,9 @@ target_include_directories(core PUBLIC
 )
 
 if (WIN32)
-
- add_custom_command(
-         TARGET core POST_BUILD
-         COMMAND ${CMAKE_COMMAND} -E copy_if_different
-         ${CMAKE_SOURCE_DIR}/lib/sdl3/bin/SDL3.dll
-         $<TARGET_FILE_DIR:sandbox>
- )
- add_custom_command(
-         TARGET core POST_BUILD
-         COMMAND ${CMAKE_COMMAND} -E copy_if_different
-         ${CMAKE_SOURCE_DIR}/lib/sdl3/bin/SDL3.dll
-         $<TARGET_FILE_DIR:editor>
- )
-
- add_custom_command(
-         TARGET core POST_BUILD
-         COMMAND ${CMAKE_COMMAND} -E copy_if_different
-         ${CMAKE_SOURCE_DIR}/lib/fxr/bin/nethost.dll
-         $<TARGET_FILE_DIR:sandbox>
- )
- add_custom_command(
-         TARGET core POST_BUILD
-         COMMAND ${CMAKE_COMMAND} -E copy_if_different
-         ${CMAKE_SOURCE_DIR}/lib/fxr/bin/nethost.dll
-         $<TARGET_FILE_DIR:editor>
- )
-
  target_link_libraries(core PUBLIC
-         ${CMAKE_SOURCE_DIR}/lib/sdl3/lib/libSDL3.dll.a
-         ${CMAKE_SOURCE_DIR}/lib/fxr/lib/nethost.lib
+         ${CMAKE_SOURCE_DIR}/lib/sdl/lib/msvc/SDL3.lib
+         ${CMAKE_SOURCE_DIR}/lib/fxr/lib/windows/nethost.lib
          opengl32
  )
 elseif(UNIX AND NOT APPLE)
@@ -90,12 +65,6 @@ elseif(UNIX AND NOT APPLE)
  find_package(SDL3 REQUIRED)
  find_package(OpenGL REQUIRED)
 
- add_custom_command(
-         TARGET core POST_BUILD
-         COMMAND ${CMAKE_COMMAND} -E copy_if_different
-         ${CMAKE_SOURCE_DIR}/lib/fxr/bin/libnethost.so
-         $<TARGET_FILE_DIR:sandbox>
- )
  add_custom_command(
          TARGET core POST_BUILD
          COMMAND ${CMAKE_COMMAND} -E copy_if_different

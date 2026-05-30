@@ -6,13 +6,12 @@
 #define PROJECT17_MONOSCRIPTCOMPONENT_H
 
 #include "core/scene/Component.h"
+#include "MonoObjectWrapper.h"
 
 namespace Quark {
-    class MonoBehaviourWrapperComponent : Component {
+    class MonoBehaviourWrapperComponent : public Component, public MonoObjectWrapper {
     public:
-        void* gcHandlePtr = nullptr;
-
-        MonoBehaviourWrapperComponent(void* gcHandlePtr) : gcHandlePtr(gcHandlePtr) {}
+        MonoBehaviourWrapperComponent(void* gcHandlePtr) : MonoObjectWrapper(gcHandlePtr) {}
     };
 } // Quark
 

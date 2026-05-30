@@ -38,6 +38,12 @@ namespace Quark {
             Delete(nativeString);
             return str;
         }
+        static NativeString* CreateFromStandartString(const std::string& str) {
+            auto nativeString = Create();
+            Realloc(nativeString, (int32_t)str.size());
+            memcpy(nativeString->data, str.c_str(), str.size());
+            return nativeString;
+        }
     };
 
     struct NativeArray {
