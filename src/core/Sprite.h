@@ -205,11 +205,11 @@ namespace Quark{
         stbi_set_flip_vertically_on_load(1);
         std::uint8_t* data = stbi_load(path, &size.x, &size.y, &nrChannels, 0);
         if (data){
-            Log::info("Successfully loaded texture from path: %s", path);
+            Log::info("Successfully loaded texture from path: {}", path);
             handle = Texture_Create(size, nrChannels, data);
         }
         else{
-            Log::error("Failed to load texture from path: %s", path);
+            Log::error("Failed to load texture from path: {}", path);
         }
         stbi_image_free(data);
         

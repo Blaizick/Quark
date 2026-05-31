@@ -8,61 +8,68 @@
 #include <iostream>
 #include <string>
 
+#include "fmt/format.h"
 #include "core/Core.h"
-#include "core/scripting/InteropStructs.h"
 
 namespace Quark {
     class Logger {
     public:
         virtual ~Logger() = default;
 
-        virtual void log(const char* message) = 0;
-        virtual void logWarning(const char* message) = 0;
-        virtual void logError(const char* message) = 0;
+        virtual void log(std::string_view message) = 0;
+        virtual void logWarning(std::string_view message) = 0;
+        virtual void logError(std::string_view message) = 0;
     };
 
     class ConsoleLogger : public Logger {
     public:
-        void log(const char* message){
-            printf("%s\n", message);
+        void log(std::string_view message){
+            printf("%s\n", message.data());
         }
-        void logWarning(const char* message){
-            printf("[WARNING] %s\n", message);
+        void logWarning(std::string_view message){
+            printf("[WARNING] %s\n", message.data());
         }
-        void logError(const char* message) {
-            printf("[ERROR] %s\n", message);
+        void logError(std::string_view message) {
+            printf("[ERROR] %s\n", message.data());
         }
     };
 
     class Log {
     public:
-        static void infoFormatted(const char* fmt){
-            Core::instance->logger->log(fmt);
+        static void infoFormatted(std::string_view message){
+            Core::instance->logger->log(message);
         }
-        static void warningFormatted(const char* fmt){
-            Core::instance->logger->logWarning(fmt);
+        static void warningFormatted(std::string_view message){
+            Core::instance->logger->logWarning(message);
         }
-        static void errorFormatted(const char* fmt){
-            Core::instance->logger->logError(fmt);
+        static void errorFormatted(std::string_view message){
+            Core::instance->logger->logError(message);
         }
 
         template <typename... Args>
-        static void info(const char* fmt, Args... args) {
-            char buffer[2048];
-            snprintf(buffer, sizeof(buffer), fmt, std::forward<Args>(args)...);
-            infoFormatted(buffer);
+        static void info(fmt::format_string<Args...> format, Args&&... args) {
+            infoFormatted(fmt::format(format, std::forward<Args>(args)...));
         }
         template <typename... Args>
-        static void warning(const char* fmt, Args... args) {
-            char buffer[2048];
-            snprintf(buffer, sizeof(buffer), fmt, std::forward<Args>(args)...);
-            warningFormatted(buffer);
+        static void warning(fmt::format_string<Args...> format, Args&&... args) {
+            warningFormatted(formatString(format, std::forward<Args>(args)...));
         }
         template <typename... Args>
-        static void error(const char* fmt, Args... args) {
-            char buffer[2048];
-            snprintf(buffer, sizeof(buffer), fmt, std::forward<Args>(args)...);
-            errorFormatted(buffer);
+        static void error(fmt::format_string<Args...> format, Args&&... args) {
+            errorFormatted(fmt::format(format, std::forward<Args>(args)...));
+        }
+
+        template <typename... Args>
+        static void infoRuntime(std::string_view format, Args&&... args) {
+            infoFormatted(fmt::format(fmt::runtime(format), std::forward<Args>(args)...));
+        }
+        template <typename... Args>
+        static void warningRuntime(std::string_view format, Args&&... args) {
+            warningFormatted(formatString(fmt::runtime(format), std::forward<Args>(args)...));
+        }
+        template <typename... Args>
+        static void errorRuntime(std::string_view format, Args&&... args) {
+            errorFormatted(fmt::format(fmt::runtime(format), std::forward<Args>(args)...));
         }
     };
 } // Quark

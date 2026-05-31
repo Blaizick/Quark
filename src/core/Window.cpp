@@ -29,7 +29,7 @@ namespace Quark {
     std::string Window::getTitle() {
         auto title = SDL_GetWindowTitle(sdlWindow);
         if (title == nullptr){
-            Log::error(SDL_GetError());
+            Log::errorRuntime(SDL_GetError());
             return std::string();
         }
         std::string titleStr(title);
@@ -67,14 +67,14 @@ namespace Quark {
         window->sdlWindow = SDL_CreateWindow("Game", 800, 640, windowFlags);
         if (window->sdlWindow == nullptr)
         {
-            Log::error("SDL_CreateWindow(): %s\n", SDL_GetError());
+            Log::errorRuntime("SDL_CreateWindow(): {}\n", SDL_GetError());
             return nullptr;
         }
 
         window->glContext = SDL_GL_CreateContext(window->sdlWindow);
         if (window->glContext == nullptr)
         {
-            Log::error("SDL_GL_CreateContext(): %s\n", SDL_GetError());
+            Log::errorRuntime("SDL_GL_CreateContext(): {}\n", SDL_GetError());
             return nullptr;
         }
         Q_SDL_CALL(SDL_GL_MakeCurrent(window->sdlWindow, window->glContext));

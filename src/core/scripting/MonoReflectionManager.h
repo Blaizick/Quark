@@ -24,25 +24,36 @@ namespace Quark {
 
     class MonoReflectionManager {
     public:
-        std::unordered_map<std::type_index, uint32_t> componentTypeToIdMap;
-        std::unordered_map<uint32_t, NativeComponentReflectFunctions> nativeFunctionsMap;
+        std::unordered_map<std::type_index, uint32_t> nativeTypeToTypeIdMap;
+        std::unordered_map<uint32_t, NativeComponentReflectFunctions> nativeComponentFunctionsMap;
 
         uint32_t nativeComponntsRangeMin = 0;
         uint32_t nativeComponntsRangeMax = 0;
 
         template<typename T>
-        void registerNativeComponent(uint32_t typeId, NativeComponentReflectFunctions fns) {
-            componentTypeToIdMap[std::type_index(typeid(T))] = typeId;
-            nativeFunctionsMap[typeId] = fns;
+        void registerType(uint32_t typeId){
+            nativeTypeToTypeIdMap[std::type_index(typeid(T))] = typeId;
         }
-
-        bool isNativeComponent(uint32_t componentId) {
-            return componentId >= nativeComponntsRangeMin && componentId < nativeComponntsRangeMax;
+        template<typename T>
+        uint32_t getTypeId(){
+            return nativeTypeToTypeIdMap[std::type_index(typeid(T))];
+        }
+        template<typename T>
+        bool doTypeMatchesId(uint32_t typeId){
+            return getTypeId<T>() == typeId;
         }
 
         template<typename T>
+        void registerNativeComponent(uint32_t typeId, NativeComponentReflectFunctions fns) {
+            nativeTypeToTypeIdMap[std::type_index(typeid(T))] = typeId;
+            nativeComponentFunctionsMap[typeId] = fns;
+        }
+        bool isNativeComponent(uint32_t componentId) {
+            return componentId >= nativeComponntsRangeMin && componentId < nativeComponntsRangeMax;
+        }
+        template<typename T>
         bool isNativeComponent() {
-            uint32_t typeId = componentTypeToIdMap[std::type_index(typeid(T))];
+            uint32_t typeId = nativeTypeToTypeIdMap[std::type_index(typeid(T))];
             return isNativeComponent(typeId);
         }
     };

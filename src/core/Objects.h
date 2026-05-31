@@ -106,7 +106,7 @@ namespace Quark{
             else{
                 pool = std::static_pointer_cast<ObjectPool<T>>(it->second);
                 if (!pool){
-                    Log::error("Couldnt find pool for component of type: %s!", Core::instance->reflectionManager->getTypeName<T>().c_str());
+                    Log::error("Couldnt find pool for component of type: {}!", Core::instance->reflectionManager->getTypeName<T>().c_str());
                     return nullptr;
                 }
             }

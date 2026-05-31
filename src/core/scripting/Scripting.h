@@ -56,8 +56,46 @@ using string_t = std::basic_string<char_t>;
 using Fn = void(*)();
 
 namespace Quark {
-    struct TestStruct {
-        uint32_t a = 0;
+    // struct MonoObject {
+    //     void* ptr;
+    // };
+    // struct MonoField {
+    //     MonoObject object;
+    //     uint32_t id;
+        
+    //     uint32_t getTypeId(){
+    //         return 0;
+    //     }
+    //     NativeString getName(){
+    //         return NativeString();
+    //     }
+    //     void* getValue(){
+    //         return nullptr;
+    //     }
+    // };
+
+    // struct MonoType{
+    //     uint32_t typeId;
+    //     NativeString name;
+    // };
+
+    struct MonoNativeField {
+        uint32_t objectTypeId;
+        uint32_t id;
+
+        uint32_t getType();
+        std::string getName();
+
+        void setInt32Value(void* objGcHandlePtr, int32_t value);
+        int32_t getInt32Value(void* objGcHandlePtr);
+        void setUint32Value(void* objGcHandlePtr, uint32_t value);
+        uint32_t getUint32Value(void* objGcHandlePtr);
+        void setBooleanValue(void* objGcHandlePtr, bool value);
+        bool getBooleanValue(void* objGcHandlePtr);
+        void setFloatValue(void* objGcHandlePtr, float value);
+        float getFloatValue(void* objGcHandlePtr);
+        void setStringValue(void* objGcHandlePtr, std::string value);
+        std::string getStringValue(void* objGcHandlePtr);
     };
 
     struct ManagedCallbacks {
@@ -65,10 +103,25 @@ namespace Quark {
         using Sandbox_UpdateFn = void(*)();
         using Sandbox_ExitFn = void(*)();
 
-        using Reflection_GetAllMonoBehaviourTypesFn = uint32_t*(*)(int* size);
-        using Reflection_GetTypeNameFn = NativeString*(*)(uint32_t typeId);
+        using Reflection_GetAllMonoBehaviourTypesFn = MonoNativeArray*(*)();
+        using Reflection_GetTypeNameFn = MonoNativeString*(*)(uint32_t typeId);
+        using Reflection_GetTypeFieldsFn = MonoNativeArray*(*)(uint32_t typeId);
+        // using Reflection_FieldSetValueFn = void(*)(void* objGcHandlePtr, void* value);
+        // using Reflection_FieldGetValueFn = void*(*)(void* objGcHandlePtr);
 
-        using GetTestStructFn = TestStruct(*)();
+        using Field_GetNameFn = MonoNativeString*(*)(MonoNativeField field);
+        using Field_GetTypeFn = uint32_t(*)(MonoNativeField field);
+        using Field_SetInt32ValueFn = void(*)(void* objGcHandlePtr, MonoNativeField field, int32_t value);
+        using Field_GetInt32ValueFn = int32_t(*)(void* objGcHandlePtr, MonoNativeField field);
+        using Field_SetUint32ValueFn = void(*)(void* objGcHandlePtr, MonoNativeField field, uint32_t value);
+        using Field_GetUint32ValueFn = uint32_t(*)(void* objGcHandlePtr, MonoNativeField field);
+        using Field_SetFloatValueFn = void(*)(void* objGcHandlePtr, MonoNativeField field, float value);
+        using Field_GetFloatValueFn = float(*)(void* objGcHandlePtr, MonoNativeField field);
+        using Field_SetBooleanValueFn = void(*)(void* objGcHandlePtr, MonoNativeField field, MonoNativeBool value);
+        using Field_GetBooleanValueFn = MonoNativeBool(*)(void* objGcHandlePtr, MonoNativeField field);
+        using Field_SetStringValueFn = void(*)(void* objGcHandlePtr, MonoNativeField field, MonoNativeString* value);
+        using Field_GetStringValueFn = MonoNativeString*(*)(void* objGcHandlePtr, MonoNativeField field);
+
 
         using Core_CreateObjectByIdFn = void*(*)(uint32_t id);
         using Core_FreeObjectFn = void(*)(void* obj);
@@ -88,6 +141,22 @@ namespace Quark {
 
         Reflection_GetAllMonoBehaviourTypesFn Reflection_GetAllMonoBehaviourTypes;
         Reflection_GetTypeNameFn Reflection_GetTypeName;
+        Reflection_GetTypeFieldsFn Reflection_GetTypeFields;
+        // Reflection_FieldSetValueFn Reflection_FieldSetValue;
+        // Reflection_FieldGetValueFn Reflection_FieldGetValue;
+
+        Field_GetNameFn Field_GetName;
+        Field_GetTypeFn Field_GetType;
+        Field_SetInt32ValueFn Field_SetInt32Value;
+        Field_GetInt32ValueFn Field_GetInt32Value;
+        Field_SetUint32ValueFn Field_SetUint32Value;
+        Field_GetUint32ValueFn Field_GetUint32Value;
+        Field_SetFloatValueFn Field_SetFloatValue;
+        Field_GetFloatValueFn Field_GetFloatValue;
+        Field_SetBooleanValueFn Field_SetBooleanValue;
+        Field_GetBooleanValueFn Field_GetBooleanValue;
+        Field_SetStringValueFn Field_SetStringValue;
+        Field_GetStringValueFn Field_GetStringValue;
 
         Core_CreateObjectByIdFn Core_CreateObjectById;
         Core_FreeObjectFn Core_FreeObject;
@@ -126,16 +195,16 @@ namespace Quark {
         void *load_library(const char_t *);
         void *get_export(void *, const char *);
 
-        static void Log_InfoNativeStringFormatted(NativeString* ptr) {
-            Log::infoFormatted(ptr->data);
+        static void Log_InfoNativeStringFormatted(MonoNativeString* ptr) {
+            Log::infoFormatted(std::string_view(ptr->data, ptr->length));
         }
 
-        static void Log_WarningNativeStringFormatted(NativeString* ptr) {
-            Log::warningFormatted(ptr->data);
+        static void Log_WarningNativeStringFormatted(MonoNativeString* ptr) {
+            Log::warningFormatted(std::string_view(ptr->data, ptr->length));
         }
 
-        static void Log_ErrorNativeStringFormatted(NativeString* ptr) {
-            Log::errorFormatted(ptr->data);
+        static void Log_ErrorNativeStringFormatted(MonoNativeString* ptr) {
+            Log::errorFormatted(std::string_view(ptr->data, ptr->length));
         }
 
         static void* Allocate(int32_t size) {
@@ -143,10 +212,6 @@ namespace Quark {
         }
         static void Free(char* ptr) {
             free(ptr);
-        }
-
-        static TestStruct PushTestStruct() {
-            return TestStruct{Core::instance->objectManager->add<TestStruct>().id};
         }
 
         static void* GameObject_Create() {
@@ -161,12 +226,17 @@ namespace Quark {
             return gcHandlePtr;
         }
         static void* GameObject_Get(uint32_t id){
-            auto scene = Core::instance->sceneManager->scene.get();
-            auto it = scene->monoCachedObjects->cachedGameObjects.find(id);
-            if (it == scene->monoCachedObjects->cachedGameObjects.end()){
-                Log::error("Cant find GameObject with id %d", id);
-                return nullptr;
+            auto scriptsManager = Core::instance->scriptsManager;
+            auto sceneManager = Core::instance->sceneManager;
+
+            auto it = sceneManager->scene->monoCachedObjects->cachedGameObjects.find(id);
+            
+            if (it == sceneManager->scene->monoCachedObjects->cachedGameObjects.end()){
+                auto gcHandlePtr = scriptsManager->managedCallbacks.GameObject_CreateInstance(id);
+                sceneManager->scene->monoCachedObjects->cachedGameObjects[id] = MonoObjectWrapper(gcHandlePtr);
+                return gcHandlePtr;
             }
+
             return it->second.gcHandlePtr;
         }
         static void GameObject_Destroy(uint32_t id) {
@@ -212,65 +282,6 @@ namespace Quark {
         static float Transform_GetRotation(uint32_t id) {
             return GameObject((entt::entity)id, Core::instance->sceneManager->scene.get()).getComponent<TransformComponent>().rotation;
         }
-
-        // static void* MonoBehaviour_Add(uint32_t gameObjectId, uint32_t componentTypeId) {
-        //     auto scriptsManager = Core::instance->scriptsManager.get();
-        //     auto sceneManager = Core::instance->sceneManager.get();
-        //     void* gcHandlePtr = scriptsManager->managedCallbacks.Core_CreateObjectById(componentTypeId);
-        //     auto& storage = sceneManager->scene->registry.storage<MonoBehaviourWrapperComponent>(componentTypeId);
-        //     storage.emplace((entt::entity)gameObjectId, gcHandlePtr);
-        //     // auto it = std::find(sceneManager->scene->registeredMonoBehaviourTypeIds.begin(), sceneManager->scene->registeredMonoBehaviourTypeIds.end(), componentTypeId);
-        //     // if (it == sceneManager->scene->registeredMonoBehaviourTypeIds.end()) {
-        //         // sceneManager->scene->registeredMonoBehaviourTypeIds.push_back(componentTypeId);
-        //     // }
-        //     sceneManager->scene->monoCachedObjects->cachedComponents[MonoComponentSignature(gameObjectId, componentTypeId)] = MonoObjectWrapper(gcHandlePtr);
-        //     return gcHandlePtr;
-        // }
-        // static void MonoBehaviour_Remove(uint32_t gameObjectId, uint32_t componentTypeId) {
-        //     auto scriptsManager = Core::instance->scriptsManager.get();
-        //     auto sceneManager = Core::instance->sceneManager.get();
-        //     auto& storage = Core::instance->sceneManager->scene->registry.storage<MonoBehaviourWrapperComponent>(componentTypeId);
-        //     auto& comp = storage.get((entt::entity)gameObjectId);
-        //     // scriptsManager->managedCallbacks.MonoBehaviour_CallOnDestroy(comp.gcHandlePtr);
-        //     scriptsManager->managedCallbacks.Core_FreeObject(comp.gcHandlePtr);
-        //     sceneManager->scene->monoCachedObjects->cachedComponents.erase(MonoComponentSignature(gameObjectId, componentTypeId));
-        //     // sceneManager->scene->monoCachedObjects->cachedComponents[MonoComponentSignature(gameObjectId, componentTypeId)] = MonoObjectWrapper(gcHandlePtr);
-        //     storage.remove((entt::entity)gameObjectId);
-        // }
-        // static void* MonoBehaviour_Get(uint32_t gameObjectId, uint32_t componentTypeId) {
-        //     return Core::instance->sceneManager->scene->registry.storage<MonoBehaviourWrapperComponent>(componentTypeId).get((entt::entity)gameObjectId).gcHandlePtr;
-        // }
-        // static bool MonoBehaviour_Has(uint32_t gameObjectId, uint32_t componentTypeId) {
-        //     return Core::instance->sceneManager->scene->registry.storage<MonoBehaviourWrapperComponent>(componentTypeId).contains((entt::entity)gameObjectId);
-        // }
-
-        // static void NativeComponent_Add(uint32_t gameObjectId, uint32_t componentId) {
-        //     auto scriptsManager = Core::instance->scriptsManager;
-        //     auto sceneManager = Core::instance->sceneManager;
-
-        //     scriptsManager->monoReflectionManager->nativeFunctionsMap[componentId].addFn(gameObjectId);
-        // }
-        // static void NativeComponent_Remove(uint32_t gameObjectId, uint32_t componentId) {
-        //     auto scriptsManager = Core::instance->scriptsManager;
-        //     auto sceneManager = Core::instance->sceneManager;
-            
-        //     auto monoComponentSignature = MonoComponentSignature(gameObjectId, componentId);
-        //     scriptsManager->managedCallbacks.Core_FreeObject(sceneManager->scene->monoCachedObjects->cachedComponents[monoComponentSignature].gcHandlePtr);
-        //     sceneManager->scene->monoCachedObjects->cachedComponents.erase(monoComponentSignature);
-
-        //     scriptsManager->monoReflectionManager->nativeFunctionsMap[componentId].removeFn(gameObjectId);
-        // }
-        // static bool NativeComponent_Has(uint32_t gameObjectId, uint32_t componentId) {
-        //     return Core::instance->scriptsManager->monoReflectionManager->nativeFunctionsMap[componentId].hasFn(gameObjectId);
-        // }
-
-        // static void Component_Register(uint32_t gameObjectId, uint32_t componentId, void* gcHandlePtr){
-        //     Core::instance->sceneManager->scene->monoCachedObjects->cachedComponents[MonoComponentSignature(gameObjectId, componentId)] = MonoObjectWrapper(gcHandlePtr);
-        // }
-        // static void Component_Unregister(uint32_t gameObjectId, uint32_t componentId){
-        //     Core::instance->sceneManager->scene->monoCachedObjects->cachedComponents.erase(MonoComponentSignature(gameObjectId, componentId));
-        // }
-
         static void* Component_Add(uint32_t gameObjectId, uint32_t componentTypeId) {
             auto scriptsManager = Core::instance->scriptsManager;
             auto sceneManager = Core::instance->sceneManager;
@@ -279,7 +290,7 @@ namespace Quark {
             sceneManager->scene->monoCachedObjects->cachedComponents[MonoComponentSignature(gameObjectId, componentTypeId)] = MonoObjectWrapper(gcHandlePtr);
 
             if (scriptsManager->monoReflectionManager->isNativeComponent(componentTypeId)) {
-                scriptsManager->monoReflectionManager->nativeFunctionsMap[componentTypeId].addFn(gameObjectId);
+                scriptsManager->monoReflectionManager->nativeComponentFunctionsMap[componentTypeId].addFn(gameObjectId);
             }
             else{
                 sceneManager->scene->registry.storage<MonoBehaviourWrapperComponent>(componentTypeId).emplace((entt::entity)gameObjectId, gcHandlePtr);
@@ -296,7 +307,7 @@ namespace Quark {
             auto gcHandlePtr = sceneManager->scene->monoCachedObjects->cachedComponents[monoComponentSignature].gcHandlePtr;
 
             if (scriptsManager->monoReflectionManager->isNativeComponent(componentTypeId)) {
-                scriptsManager->monoReflectionManager->nativeFunctionsMap[componentTypeId].removeFn(gameObjectId);
+                scriptsManager->monoReflectionManager->nativeComponentFunctionsMap[componentTypeId].removeFn(gameObjectId);
             }
             else{
                 scriptsManager->managedCallbacks.MonoBehaviour_CallOnDestroy(gcHandlePtr);
@@ -306,31 +317,40 @@ namespace Quark {
             scriptsManager->managedCallbacks.Core_FreeObject(gcHandlePtr);
             sceneManager->scene->monoCachedObjects->cachedComponents.erase(monoComponentSignature);
         }
-        static void* Component_Get(uint32_t gameObjectId, uint32_t componentId){
-            auto it = Core::instance->sceneManager->scene->monoCachedObjects->cachedComponents.find(MonoComponentSignature(gameObjectId, componentId));
+        static void* Component_Get(uint32_t gameObjectId, uint32_t componentTypeId){
+            auto sceneManager = Core::instance->sceneManager;
+            auto scriptsManager = Core::instance->scriptsManager;
+            
+            auto it = Core::instance->sceneManager->scene->monoCachedObjects->cachedComponents.find(MonoComponentSignature(gameObjectId, componentTypeId));
+
             if (it == Core::instance->sceneManager->scene->monoCachedObjects->cachedComponents.end()) {
-                Log::error("Cant find component with id %d for GameObject with id %d", componentId, gameObjectId);
-                return nullptr;
+                auto gcHandlePtr = scriptsManager->managedCallbacks.Component_CreateInstance(gameObjectId, componentTypeId);
+                sceneManager->scene->monoCachedObjects->cachedComponents[MonoComponentSignature(gameObjectId, componentTypeId)] = MonoObjectWrapper(gcHandlePtr);
+                return gcHandlePtr;
+                // Log::error("Cant find component with id {} for GameObject with id {}", componentId, gameObjectId);
+                // return nullptr;
             }
+
             return it->second.gcHandlePtr;
         }
         static bool Component_Has(uint32_t gameObjectId, uint32_t componentId){
             return Core::instance->sceneManager->scene->monoCachedObjects->cachedComponents.contains(MonoComponentSignature(gameObjectId, componentId));
         }
 
-        std::vector<uint32_t> getAllMonoTypes() {
-            int size;
-            uint32_t* ptr = managedCallbacks.Reflection_GetAllMonoBehaviourTypes(&size);
-            std::vector<uint32_t> result = std::vector(ptr, ptr + size);
-            free(ptr);
-            return result;
+        std::vector<uint32_t> getAllMonoBehaviourTypes() {
+            return MonoNativeArray::createStandartVectorWithFree<uint32_t>(managedCallbacks.Reflection_GetAllMonoBehaviourTypes());
+            // int size;
+            // uint32_t* ptr = managedCallbacks.Reflection_GetAllMonoBehaviourTypes(&size);
+            // std::vector<uint32_t> result = std::vector(ptr, ptr + size);
+            // free(ptr);
+            // return result;
         }
         std::string getMonoBehaviourTypeName(uint32_t typeId) {
-            return NativeString::CreateStandartStringWithFree(managedCallbacks.Reflection_GetTypeName(typeId));
+            return MonoNativeString::toStandartStringWithFree(managedCallbacks.Reflection_GetTypeName(typeId));
         }
 
-        static uint32_t Texture_Load(NativeString* nStr) {
-            auto str = NativeString::CreateStandartStringWithFree(nStr);
+        static uint32_t Texture_Load(MonoNativeString* nStr) {
+            auto str = MonoNativeString::toStandartStringWithFree(nStr);
             return Quark::Texture_Load(str.c_str()).id;
         }
 
@@ -357,23 +377,27 @@ namespace Quark {
             return GameObject((entt::entity)goId, Core::instance->sceneManager->scene.get()).getComponent<SpriteRendererComponent>().color;
         }
 
-        static void NameComponent_SetName(uint32_t goId, NativeString* nStr){
-            auto str = NativeString::CreateStandartString(nStr);
+        static void NameComponent_SetName(uint32_t goId, MonoNativeString* nStr){
+            auto str = MonoNativeString::toStandartString(nStr);
             GameObject((entt::entity)goId, Core::instance->sceneManager->scene.get()).getComponent<NameComponent>().name = str;
         }
-        static NativeString* NameComponent_GetName(uint32_t goId){
+        static MonoNativeString* NameComponent_GetName(uint32_t goId){
             auto str = GameObject((entt::entity)goId, Core::instance->sceneManager->scene.get()).getComponent<NameComponent>().name;
-            return NativeString::CreateFromStandartString(str);
+            return MonoNativeString::createFromStandartString(str);
         }
 
-        const void* unmanagedCallbacks[31] = {
+        std::vector<MonoNativeField> getTypeFields(uint32_t typeId){
+            return MonoNativeArray::createStandartVectorWithFree<MonoNativeField>(managedCallbacks.Reflection_GetTypeFields(typeId));
+        }
+
+        const void* unmanagedCallbacks[33] = {
             (void*)Log_InfoNativeStringFormatted,
             (void*)Log_WarningNativeStringFormatted,
             (void*)Log_ErrorNativeStringFormatted,
 
-            (void*)NativeString::Create,
-            (void*)NativeString::Realloc,
-            (void*)NativeString::Delete,
+            (void*)MonoNativeString::create,
+            (void*)MonoNativeString::realloc,
+            (void*)MonoNativeString::_delete,
 
             (void*)Allocate,
             (void*)Free,
@@ -389,20 +413,9 @@ namespace Quark {
             (void*)Transform_GetSize,
             (void*)Transform_GetRotation,
 
-            // (void*)MonoBehaviour_Add,
-            // (void*)MonoBehaviour_Remove,
-            // (void*)MonoBehaviour_Get,
-            // (void*)MonoBehaviour_Has,
-
-            // (void*)NativeComponent_Add,
-            // (void*)NativeComponent_Remove,
-            // (void*)NativeComponent_Has,
-
             (void*)Component_Add,
             (void*)Component_Remove,
             (void*)Component_Has,
-            // (void*)Component_Register,
-            // (void*)Component_Unregister,
             (void*)Component_Get,
 
             (void*)ScriptsManager::Texture_Load,
@@ -418,6 +431,9 @@ namespace Quark {
 
             (void*)NameComponent_SetName,
             (void*)NameComponent_GetName,
+
+            (void*)MonoNativeArray::create,
+            (void*)MonoNativeArray::_delete,
         };
 
         const void** getInteropUnmanagedCallbacks(int32_t& size){
@@ -462,6 +478,12 @@ namespace Quark {
             monoReflectionManager->nativeComponntsRangeMin = 0;
             monoReflectionManager->nativeComponntsRangeMax = 3;
 
+            monoReflectionManager->registerType<int32_t>(3);
+            monoReflectionManager->registerType<uint32_t>(4);
+            monoReflectionManager->registerType<float>(5);
+            monoReflectionManager->registerType<bool>(6);
+            monoReflectionManager->registerType<std::string>(7);
+
             Q_ASSERT(load_hostfxr(nullptr), "Fxr: load_hostfxr!");
 
             const string_t dotnetConfigPath = STR("CsClassLib.runtimeconfig.json");
@@ -487,11 +509,11 @@ namespace Quark {
             int32_t managedSize;
             quarkInitialize(&managedCallbacks, &managedSize, interopUnmanagedCallbacks, interopUnmanagedCallbacksSize);
             if (sizeof(ManagedCallbacks) != managedSize) {
-                Log::error("Fxr: Managed callbacks size mismatches! %d/%d", sizeof(ManagedCallbacks), managedSize);
+                Log::error("Fxr: Managed callbacks size mismatches! {}/{}", sizeof(ManagedCallbacks), managedSize);
                 return;
             }
 
-            monoTypes = getAllMonoTypes();
+            monoTypes = getAllMonoBehaviourTypes();
 
             managedCallbacks.Sandbox_Init();
         }

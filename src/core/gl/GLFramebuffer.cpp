@@ -80,7 +80,7 @@ namespace Quark{
         auto status = glCheckFramebufferStatus(GL_FRAMEBUFFER);
         if (status != GL_FRAMEBUFFER_COMPLETE)
         {
-            Log::error("Framebuffer incomplete, error code: %d", status);
+            Log::error("Framebuffer incomplete, error code: {}", status);
             abort();
         }
 

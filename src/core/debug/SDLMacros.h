@@ -6,7 +6,7 @@
 #define Q_SDL_CALL(x) \
     do { \
         if (!(x)) { \
-            Log::error("SDL Error in %s: %s", #x, SDL_GetError()); \
+            Log::error("SDL Error in {}: {}", #x, SDL_GetError()); \
         } \
     } while (0)
 

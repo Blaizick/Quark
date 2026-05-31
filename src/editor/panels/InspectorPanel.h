@@ -8,6 +8,7 @@
 
 #include "SceneHierarchyPanel.h"
 #include "core/scene/BaseComponents.h"
+#include "core/scripting/Scripting.h"
 
 namespace QuarkEditor{
     class InspectorPanel{

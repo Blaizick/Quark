@@ -81,3 +81,46 @@
         return (load_assembly_and_get_function_pointer_fn)load_assembly_and_get_function_pointer;
     }
     // </SnippetInitialize>
+
+    
+namespace Quark{
+    std::string MonoNativeField::getName(){
+        return MonoNativeString::toStandartStringWithFree(Core::instance->scriptsManager->managedCallbacks.Field_GetName(*this));
+    }
+    uint32_t MonoNativeField::getType(){
+        return Core::instance->scriptsManager->managedCallbacks.Field_GetType(*this);
+    }
+
+    void MonoNativeField::setInt32Value(void* objGcHandlePtr, int32_t value){
+        Core::instance->scriptsManager->managedCallbacks.Field_SetInt32Value(objGcHandlePtr, *this, value);
+    }
+    int32_t MonoNativeField::getInt32Value(void* objGcHandlePtr){
+        return Core::instance->scriptsManager->managedCallbacks.Field_GetInt32Value(objGcHandlePtr, *this);
+    }
+    void MonoNativeField::setUint32Value(void* objGcHandlePtr, uint32_t value){
+        Core::instance->scriptsManager->managedCallbacks.Field_SetUint32Value(objGcHandlePtr, *this, value);
+    }
+    uint32_t MonoNativeField::getUint32Value(void* objGcHandlePtr){
+        return Core::instance->scriptsManager->managedCallbacks.Field_GetUint32Value(objGcHandlePtr, *this);
+    }
+    void MonoNativeField::setBooleanValue(void* objGcHandlePtr, bool value){
+        Core::instance->scriptsManager->managedCallbacks.Field_SetBooleanValue(objGcHandlePtr, *this, MonoNativeBool(value));
+    }
+    bool MonoNativeField::getBooleanValue(void* objGcHandlePtr){
+        return MonoNativeBool::getValue(Core::instance->scriptsManager->managedCallbacks.Field_GetBooleanValue(objGcHandlePtr, *this));
+    }
+    void MonoNativeField::setFloatValue(void* objGcHandlePtr, float value){
+        Core::instance->scriptsManager->managedCallbacks.Field_SetFloatValue(objGcHandlePtr, *this, value);
+    }
+    float MonoNativeField::getFloatValue(void* objGcHandlePtr){
+        return Core::instance->scriptsManager->managedCallbacks.Field_GetFloatValue(objGcHandlePtr, *this);
+    }
+    void MonoNativeField::setStringValue(void* objGcHandlePtr, std::string value){
+        auto nStr = MonoNativeString::createFromStandartString(value);
+        Core::instance->scriptsManager->managedCallbacks.Field_SetStringValue(objGcHandlePtr, *this, nStr);
+        MonoNativeString::_delete(nStr);
+    }
+    std::string MonoNativeField::getStringValue(void* objGcHandlePtr){
+        return MonoNativeString::toStandartStringWithFree(Core::instance->scriptsManager->managedCallbacks.Field_GetStringValue(objGcHandlePtr, *this));
+    }
+}

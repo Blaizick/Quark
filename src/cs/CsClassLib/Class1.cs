@@ -5,6 +5,7 @@ using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.Marshalling;
 using System.Text;
 using Microsoft.VisualBasic;
+using Microsoft.VisualBasic.FileIO;
 using Quark.Interop;
 
 namespace Quark.Interop
@@ -34,17 +35,6 @@ namespace Quark.Interop
         public delegate* unmanaged<uint, Vector2> Transform_GetSize;
         public delegate* unmanaged<uint, float> Transform_GetRotation;
 
-        // public delegate* unmanaged<uint, uint, IntPtr> MonoBehaviour_Create;
-        // public delegate* unmanaged<uint, uint, void> MonoBehaviour_Remove;
-        // public delegate* unmanaged<uint, uint, IntPtr> MonoBehaviour_Get;
-        // public delegate* unmanaged<uint, uint, bool> MonoBehaviour_Has;
-
-        // public delegate* unmanaged<uint, uint, void> NativeComponent_Add;
-        // public delegate* unmanaged<uint, uint, void> NativeComponent_Remove;
-        // public delegate* unmanaged<uint, uint, bool> NativeComponent_Has;
-    
-        // public delegate* unmanaged<uint, uint, IntPtr, void> Component_Register;
-        // public delegate* unmanaged<uint, uint, void> Component_Unregister;
         public delegate* unmanaged<uint, uint, IntPtr> Component_Add;
         public delegate* unmanaged<uint, uint, void> Component_Remove;
         public delegate* unmanaged<uint, uint, IntPtr> Component_Get;
@@ -63,49 +53,9 @@ namespace Quark.Interop
 
         public delegate* unmanaged<uint, IntPtr, void> NameComponent_SetName;
         public delegate* unmanaged<uint, IntPtr> NameComponent_GetName;
-    }
 
-    [StructLayout(LayoutKind.Sequential)]
-    public unsafe struct NativeString
-    {
-        public IntPtr data;
-        public int length;
-    }
-
-    public unsafe struct NativeStringUtils
-    {
-        public static IntPtr CreateString(string text)
-        {
-            if (text.Length <= 0)
-            {
-                return IntPtr.Zero;
-            }
-            byte[] bytes = Encoding.UTF8.GetBytes(text);
-            var ptr = Main.unmanagedCallbacks.String_Create();
-            Main.unmanagedCallbacks.String_Realloc(ptr, bytes.Length);
-            Marshal.Copy(bytes, 0, ((NativeString*)ptr)->data, bytes.Length);
-            return ptr;
-        }
-        public static void DeleteString(IntPtr nativeString)
-        {
-            Main.unmanagedCallbacks.String_Delete(nativeString);
-        }
-
-        public static string GetString(IntPtr nativeString)
-        {
-            if (nativeString == IntPtr.Zero)
-            {
-                return string.Empty;
-            }
-            var str = (NativeString*)nativeString;
-            if (str->length <= 0)
-            {
-                return string.Empty;
-            }
-            byte[] bytes = new byte[str->length];
-            Marshal.Copy(str->data, bytes, 0, bytes.Length);
-            return Encoding.UTF8.GetString(bytes);
-        }
+        public delegate* unmanaged<NativeArray.Layout, IntPtr> Array_Create;
+        public delegate* unmanaged<IntPtr, void> Array_Delete;
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -115,8 +65,23 @@ namespace Quark.Interop
         public delegate* unmanaged<void> QuarkSandbox_Update;
         public delegate* unmanaged<void> QuarkSandbox_Exit;
 
-        public delegate* unmanaged<int*, IntPtr> Reflection_GetAllMonoBehaviourTypes;
+        public delegate* unmanaged<IntPtr> Reflection_GetAllMonoBehaviourTypes;
+        // public delegate* unmanaged<uint, IntPtr> Reflection_GetAllFieldTypeFields;
         public delegate* unmanaged<uint, IntPtr> Reflection_GetTypeName;
+        public delegate* unmanaged<uint, IntPtr> Reflection_GetTypeFields;
+        
+        public delegate* unmanaged<MonoField, IntPtr> Field_GetName;
+        public delegate* unmanaged<MonoField, uint> Field_GetType;
+        public delegate* unmanaged<IntPtr, MonoField, int, void> Field_SetInt32Value;
+        public delegate* unmanaged<IntPtr, MonoField, int> Field_GetInt32Value;
+        public delegate* unmanaged<IntPtr, MonoField, uint, void> Field_SetUint32Value;
+        public delegate* unmanaged<IntPtr, MonoField, uint> Field_GetUint32Value;
+        public delegate* unmanaged<IntPtr, MonoField, float, void> Field_SetFloatValue;
+        public delegate* unmanaged<IntPtr, MonoField, float> Field_GetFloatValue;
+        public delegate* unmanaged<IntPtr, MonoField, NativeBool, void> Field_SetBooleanValue;
+        public delegate* unmanaged<IntPtr, MonoField, NativeBool> Field_GetBooleanValue;
+        public delegate* unmanaged<IntPtr, MonoField, IntPtr, void> Field_SetStringValue;
+        public delegate* unmanaged<IntPtr, MonoField, IntPtr> Field_GetStringValue;
 
         public delegate* unmanaged<uint, IntPtr> Core_CreateObjectById;
         public delegate* unmanaged<IntPtr, void> Core_FreeObject;
@@ -137,8 +102,21 @@ namespace Quark.Interop
 
             managedCallbacks.Reflection_GetAllMonoBehaviourTypes = &Quark.Interop.Reflection.GetAllMonoBehaviourTypes;
             managedCallbacks.Reflection_GetTypeName = &Quark.Interop.Reflection.GetTypeName;
-            // managedCallbacks.Reflection_GetAllTypesInAssembly = &Quark.Interop.Reflection.GetAllTypesInAssembly;
-            // managedCallbacks.Reflection_GetAllTypesDeriveOf = &Quark.Interop.Reflection.GetAllTypesDeriveOf;
+            managedCallbacks.Reflection_GetTypeFields = &Quark.Interop.Reflection.GetTypeFields;
+
+            managedCallbacks.Field_GetName = &Quark.Interop.MonoField.GetName;
+            managedCallbacks.Field_GetType = &Quark.Interop.MonoField._GetType;
+            managedCallbacks.Field_SetInt32Value = &Quark.Interop.MonoField.SetInt32Value;
+            managedCallbacks.Field_GetInt32Value = &Quark.Interop.MonoField.GetInt32Value;
+            managedCallbacks.Field_SetUint32Value = &Quark.Interop.MonoField.SetUint32Value;
+            managedCallbacks.Field_GetUint32Value = &Quark.Interop.MonoField.GetUint32Value;
+            managedCallbacks.Field_SetFloatValue = &Quark.Interop.MonoField.SetFloatValue;
+            managedCallbacks.Field_GetFloatValue = &Quark.Interop.MonoField.GetFloatValue;
+            managedCallbacks.Field_SetBooleanValue = &Quark.Interop.MonoField.SetBooleanValue;
+            managedCallbacks.Field_GetBooleanValue = &Quark.Interop.MonoField.GetBooleanValue;
+            managedCallbacks.Field_SetStringValue = &Quark.Interop.MonoField.SetStringValue;
+            managedCallbacks.Field_GetStringValue = &Quark.Interop.MonoField.GetStringValue;
+
 
             managedCallbacks.Core_CreateObjectById = &Quark.Interop.Core.CreateObjectById;
             managedCallbacks.Core_FreeObject = &Quark.Interop.Core.FreeObject;
@@ -171,13 +149,13 @@ namespace Quark.Interop
             ref var managedCallbacksRef = ref Unsafe.AsRef<ManagedCallbacks>((ManagedCallbacks*)managedCallbacks);
             ManagedCallbacks.Set(ref managedCallbacksRef);
 
-            Log.Info("Cs Initialized");
-
             monoReflectionManager = new();
             monoReflectionManager.Init();
 
             var go = Quark.GameObject.Create();
             var tr = go.AddComponent<TestScript>();
+
+            Log.Info("Cs Initialized");
         }
     }
 }
@@ -252,32 +230,59 @@ namespace Quark.Interop
 
     public static unsafe class Reflection
     {
+        // [UnmanagedCallersOnly]
+        // public static IntPtr GetAllMonoBehaviourTypes(int* size)
+        // {
+        //     Type[] types = Assembly.
+        //         GetExecutingAssembly().
+        //         GetTypes().
+        //         Where(i => typeof(MonoBehaviour).IsAssignableFrom(i)).
+        //         ToArray();
+        //     *size = types.Length;
+        //     if (types.Length == 0)
+        //     {
+        //         return IntPtr.Zero;
+        //     }
+        //     uint* ptr = (uint*)Main.unmanagedCallbacks.Allocate(types.Length * sizeof(uint));
+        //     for (int i = 0; i < types.Length; i++)
+        //     {
+        //         Type type = types[i];
+        //         ptr[i] = Main.monoReflectionManager.typeToIdDic[type];
+        //     }
+        //     return (IntPtr)ptr;
+        // }
         [UnmanagedCallersOnly]
-        public static IntPtr GetAllMonoBehaviourTypes(int* size)
+        public static IntPtr GetAllMonoBehaviourTypes()
         {
-            Type[] types = Assembly.
-                GetExecutingAssembly().
-                GetTypes().
-                Where(i => typeof(MonoBehaviour).IsAssignableFrom(i)).
-                ToArray();
-            *size = types.Length;
-            if (types.Length == 0)
+            uint[] arr = new uint[Main.monoReflectionManager.monoBehaviourRangeMax - Main.monoReflectionManager.monoBehaviourRangeMin];
+            int id = 0;
+            for (uint i = Main.monoReflectionManager.monoBehaviourRangeMin; i < Main.monoReflectionManager.monoBehaviourRangeMax; i++)
             {
-                return IntPtr.Zero;
+                arr[id++] = i;
             }
-            uint* ptr = (uint*)Main.unmanagedCallbacks.Allocate(types.Length * sizeof(uint));
-            for (int i = 0; i < types.Length; i++)
-            {
-                Type type = types[i];
-                ptr[i] = Main.monoReflectionManager.typeToIdDic[type];
-            }
-            return (IntPtr)ptr;
+            return NativeArrayUtils.NativeArrayFromStandartArray(arr);
         }
         [UnmanagedCallersOnly]
         public static IntPtr GetTypeName(uint typeId)
         {
             string name = Main.monoReflectionManager.idToTypeDic[typeId].Name;
             return NativeStringUtils.CreateString(name);
+        }
+        [UnmanagedCallersOnly]
+        public static IntPtr GetTypeFields(uint typeId)
+        {
+            Type type = Main.monoReflectionManager.idToTypeDic[typeId];
+            var fields = type.GetFields();
+            var fieldIds = new MonoField[fields.Length];
+            for (int i = 0; i < fields.Length; i++)
+            {
+                fieldIds[i] = new MonoField
+                {
+                    id = (uint)i,
+                    objectTypeId = typeId,
+                };
+            }
+            return NativeArrayUtils.NativeArrayFromStandartArray(fieldIds);
         }
     }
 
@@ -324,6 +329,9 @@ namespace Quark.Interop
         public uint nativeComponentRangeMin;
         public uint nativeComponentRangeMax;
 
+        public uint monoBehaviourRangeMin;
+        public uint monoBehaviourRangeMax;
+
         public void Init()
         {
             uint maxId = 0;
@@ -341,20 +349,53 @@ namespace Quark.Interop
                 RegisterType(typeId, $"Native.{name}", type);
             }
 
-            nativeComponentRangeMin = maxId;
+            var assemblies = AppDomain.CurrentDomain.GetAssemblies();
 
-            RegisterNativeType(0, typeof(Transform).Name, typeof(Transform));
-            RegisterNativeType(1, typeof(SpriteRenderer).Name, typeof(SpriteRenderer));
-            RegisterNativeType(2, typeof(NameComponent).Name, typeof(NameComponent));
-            
-            nativeComponentRangeMax = maxId;
-
-            Type[] types = Assembly.
-                GetExecutingAssembly().
-                GetTypes();
-            for (uint i = 0; i < types.Length; i++)
             {
-                Type type = types[i];
+                nativeComponentRangeMin = maxId;
+
+                RegisterNativeType(0, typeof(Transform).Name, typeof(Transform));
+                RegisterNativeType(1, typeof(SpriteRenderer).Name, typeof(SpriteRenderer));
+                RegisterNativeType(2, typeof(NameComponent).Name, typeof(NameComponent));
+
+                nativeComponentRangeMax = maxId;
+            }
+
+            RegisterType(3, typeof(int).FullName, typeof(int));
+            RegisterType(4, typeof(uint).FullName, typeof(uint));
+            RegisterType(5, typeof(float).FullName, typeof(float));
+            RegisterType(6, typeof(bool).FullName, typeof(bool));
+            RegisterType(7, typeof(string).FullName, typeof(string));
+            
+            List<Type> types = new();
+            foreach (var assembly in assemblies)
+            {
+                types.AddRange(assembly.GetTypes());
+            }
+
+            {
+                monoBehaviourRangeMin = maxId;
+
+                Type monoBehType = typeof(MonoBehaviour);
+                Type[] monoBehTypes = types.
+                    Where(i => i.IsAssignableTo(monoBehType)).
+                    ToArray();
+                for (uint i = 0; i < monoBehTypes.Length; i++)
+                {
+                    Type type = monoBehTypes[i];
+                    if (typeToIdDic.ContainsKey(type))
+                    {
+                        continue;
+                    }
+                    RegisterType(maxId, type.FullName, type);
+                }
+
+                monoBehaviourRangeMax = maxId;
+            }
+            
+            for (uint i = 0; i < types.Count; i++)
+            {
+                Type type = types[(int)i];
                 if (typeToIdDic.ContainsKey(type))
                 {
                     continue;
@@ -368,6 +409,11 @@ namespace Quark.Interop
             uint id = typeToIdDic[typeof(T)];
             return id >= nativeComponentRangeMin && id < nativeComponentRangeMax;
         }
+        public bool IsMonoBehaviour<T>()
+        {
+            uint id = typeToIdDic[typeof(T)];
+            return id >= monoBehaviourRangeMin && id < monoBehaviourRangeMax;
+        }
     }
 }
 
@@ -376,6 +422,12 @@ namespace Quark
     public class TestScript : MonoBehaviour
     {
         public Sprite sprite;
+
+        public int _int;
+        public uint _uint;
+        public float _float;
+        public bool _bool;
+        public string _string;
 
         public override void Start()
         {

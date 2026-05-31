@@ -18,7 +18,7 @@ namespace Quark {
         static std::string readAllText(const std::string& path) {
             std::ifstream file(path);
             if (!file.is_open()) {
-                Log::error("Failed opening file %s", path.c_str());
+                Log::error("Failed opening file {}", path.c_str());
                 return std::string();
             }
             std::stringstream buffer;
@@ -28,7 +28,7 @@ namespace Quark {
         static std::vector<std::uint8_t> readAllBytes(const std::string& path) {
             std::ifstream file(path, std::ios::binary);
             if (!file.is_open()) {
-                Log::error("Failed opening file %s", path.c_str());
+                Log::error("Failed opening file {}", path.c_str());
                 return std::vector<std::uint8_t>();
             }
             file.seekg(0, std::ios::end);

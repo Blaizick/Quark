@@ -57,4 +57,16 @@ if (WIN32)
          ${CMAKE_SOURCE_DIR}/lib/fxr/bin/windows/nethost.dll
          $<TARGET_FILE_DIR:editor>
  )
+#  add_custom_command(
+#          TARGET editor POST_BUILD
+#          COMMAND ${CMAKE_COMMAND} -E copy_if_different
+#          ${CMAKE_SOURCE_DIR}/lib/spdlog/bin/windows/spdlog.dll
+#          $<TARGET_FILE_DIR:editor>
+#  )
+ add_custom_command(
+         TARGET editor POST_BUILD
+         COMMAND ${CMAKE_COMMAND} -E copy_if_different
+         ${CMAKE_SOURCE_DIR}/lib/fmt/bin/windows/fmt.dll
+         $<TARGET_FILE_DIR:editor>
+ )
 endif()
