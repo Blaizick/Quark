@@ -20,7 +20,10 @@ namespace QuarkSandbox {
         glViewport(0, 0, framebuffer->specification.width, framebuffer->specification.height);
         glClearColor(0.05f, 0.05f, 0.05f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-        Core::instance->sceneManager->scene->draw(CameraComponent::getMainCamera(Core::instance->sceneManager->scene.get()));
+        auto cam = CameraComponent::getMainCamera(Core::instance->sceneManager->scene.get());
+        if (cam){
+            Core::instance->sceneManager->scene->draw(cam);
+        }
         framebuffer->unbind();
     }
 }

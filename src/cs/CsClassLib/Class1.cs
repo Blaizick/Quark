@@ -152,9 +152,6 @@ namespace Quark.Interop
             monoReflectionManager = new();
             monoReflectionManager.Init();
 
-            var go = Quark.GameObject.Create();
-            var tr = go.AddComponent<TestScript>();
-
             Log.Info("Cs Initialized");
         }
     }

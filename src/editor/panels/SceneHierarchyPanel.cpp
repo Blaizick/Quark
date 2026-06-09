@@ -6,6 +6,8 @@ namespace QuarkEditor{
     void SceneHierarchyPanel::draw() {
         ImGui::Begin("Hierarchy");
 
+        auto scene = sceneManager->scene.get();
+
         if (ImGui::IsWindowHovered() && ImGui::IsMouseClicked(ImGuiMouseButton_Right)) {
             ImGui::OpenPopup("Context Menu");
         }
@@ -15,12 +17,19 @@ namespace QuarkEditor{
                 scene->createGameObject();
                 ImGui::CloseCurrentPopup();
             }
+            if (selectedEntity){
+                if (ImGui::Button("Destroy GameObject")){
+                    scene->destroyGameObject(GameObject(selectedEntity, scene));
+                    ImGui::CloseCurrentPopup();
+                }
+            }
 
             ImGui::EndPopup();
         }
 
         int i = 0;
         auto& registry = Core::instance->sceneManager->scene->registry;
+
         for (auto entity : registry.view<entt::entity>())
         {
             GameObject go = GameObject(entity, Core::instance->sceneManager->scene.get());
@@ -54,6 +63,7 @@ namespace QuarkEditor{
 
             ImGui::PopID();
         }
+
         ImGui::End();
     }
 }

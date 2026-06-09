@@ -11,8 +11,11 @@
 #include <filesystem>
 
 #include "debug/Logging.h"
+#include "debug/Assert.h"
 
 namespace Quark {
+    using PathDef = std::filesystem::path;
+
     class File {
     public:
         static std::string readAllText(const std::string& path) {
@@ -42,11 +45,19 @@ namespace Quark {
             std::ifstream f(path.c_str());
             return f.good();
         }
-    };
-    class Directory {
+        static std::string getName(const PathDef& path){
+            return path.filename().string();
+        }
+        static std::string getExtension(const PathDef& path){
+            return path.extension().string();
+        }
     };
     class Path {
     public:
+        static bool isDirectory(const PathDef& path){
+            return std::filesystem::is_directory(path);
+        }
+
         static std::string getApplicationPath(){
             auto p = SDL_GetBasePath();
             if (!p){
@@ -58,13 +69,50 @@ namespace Quark {
         }
         template<typename... Args>
         static std::string combine(Args&&... args){
-            if constexpr (sizeof...(args) == 0)
-            {
+            if constexpr (sizeof...(args) == 0) {
                 return {};
             }
             std::filesystem::path result;
             ((result /= std::filesystem::path(args)), ...);
             return result.string(); 
+        }
+    };
+    class Directory {
+    public:
+        static bool exists(const PathDef& dirPath){
+            return std::filesystem::exists(dirPath);
+        }
+        static std::vector<PathDef> getFiles(const PathDef& dirPath){
+            std::vector<PathDef> files;
+            if (!exists(dirPath) ||
+                !Path::isDirectory(dirPath)
+            ) {
+                return files;
+            }
+            for (const auto& entry : std::filesystem::directory_iterator(dirPath)) {
+                if (entry.is_regular_file()) {
+                    files.push_back(entry.path());
+                }
+            }
+            return files;
+        }
+        static std::vector<PathDef> getDirectories(const PathDef& dirPath){
+            std::vector<PathDef> directories;
+            if (!exists(dirPath) ||
+                !Path::isDirectory(dirPath)
+            ) {
+                return directories;
+            }
+            for (const auto& entry : std::filesystem::directory_iterator(dirPath)) { 
+                if (entry.is_directory()) {
+                    directories.push_back(entry.path());
+                }
+            }
+            return directories;
+        }
+        static PathDef getParentPath(const PathDef& path){
+            Q_CHECK(path.has_parent_path(), "Path: {}, doesnt has parent path", path.string());
+            return path.parent_path();
         }
     };
 } // Quark

@@ -26,6 +26,7 @@
 #include "MonoBehaviourWrapperComponent.h"
 #include "MonoReflectionManager.h"
 #include "core/scene/BaseComponents.h"
+#include "core/resources/ResourceManager.hpp"
 
 #ifdef _WIN32
 #include <Windows.h>
@@ -351,11 +352,11 @@ namespace Quark {
 
         static uint32_t Texture_Load(MonoNativeString* nStr) {
             auto str = MonoNativeString::toStandartStringWithFree(nStr);
-            return Quark::Texture_Load(str.c_str()).id;
+            return Core::instance->resourceManager->load(str.c_str()).id;
         }
 
         static uint32_t Sprite_CreateFromTexture(uint32_t textureId) {
-            return Quark::Sprite_Create(ObjectHandle(textureId, Core::instance->objectManager.get())).id;
+            return Quark::Sprite::create(ObjectHandle(textureId, Core::instance->objectManager.get())).id;
         }
         static void Sprite_SetTexture(uint32_t spriteId, uint32_t textureId) {
             Core::instance->objectManager->get<Sprite>(ObjectHandle(spriteId, Core::instance->objectManager.get()))->textureHandle = ObjectHandle(textureId, Core::instance->objectManager.get());

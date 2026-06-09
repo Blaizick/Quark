@@ -17,6 +17,7 @@
 #include "debug/SDLMacros.h"
 #include "TimeManager.h"
 #include "graphics/Camera.h"
+#include "resources/ResourceManager.hpp"
 
 namespace Quark {
     Core::Core() {
@@ -28,6 +29,7 @@ namespace Quark {
         reflectionManager = std::make_shared<ReflectionManager>();
         objectManager = std::make_shared<ObjectManager>();
         timeManager = std::make_shared<TimeManager>();
+        resourceManager = std::make_shared<ResourceManager>();
     }
 
     void Core::init() {  

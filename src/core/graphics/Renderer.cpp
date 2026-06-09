@@ -100,7 +100,7 @@ namespace Quark {
             positions[i].y = p.y;
         }
 
-        auto texCoords = Sprite_GetTexCoords(spriteHandle);
+        auto texCoords = Sprite::getTexCoords(spriteHandle);
 
         std::vector<float> vertices {
             positions[0].x, positions[0].y, color.rf(), color.gf(), color.bf(), color.af(), texCoords[0], texCoords[1],

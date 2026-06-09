@@ -27,13 +27,14 @@ namespace Quark {
 
         view = glm::identity<glm::mat4>();
         view = glm::scale(view, glm::vec3(1 / zoom, 1 / zoom, 1.0f));
-        view = glm::translate(view, glm::vec3(-position.x, -position.y, 0.0f));
         view = glm::rotate(view, glm::radians(-rotation), glm::vec3(0.0f, 0.0f, 1.0f));
+        view = glm::translate(view, glm::vec3(-position.x, -position.y, 0.0f));
 
         projView = proj * view;
     }
 
-    CameraComponent * CameraComponent::getMainCamera(Scene *scene) {
+    
+    CameraComponent* CameraComponent::getMainCamera(Scene *scene) {
         auto query = scene->getAllComponentsOfType<CameraComponent>();
         if (query.empty()) {
             return nullptr;

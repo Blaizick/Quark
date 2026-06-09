@@ -15,10 +15,10 @@ using namespace Quark;
 namespace QuarkEditor{
     class SceneHierarchyPanel{
     public:
-        Scene* scene;
+        std::shared_ptr<SceneManager> sceneManager;
         GameObject selectedEntity;
 
-        SceneHierarchyPanel(Scene* scene) : scene(scene) {}
+        SceneHierarchyPanel(std::shared_ptr<SceneManager> sceneManager) : sceneManager(sceneManager) {}
 
         void init();
         void draw();

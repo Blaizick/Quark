@@ -1,5 +1,7 @@
 #pragma once
 
+#include <functional>
+
 #include <glm/gtc/type_ptr.hpp>
 #include <imgui.h>
 #include <imgui/imgui_internal.h>

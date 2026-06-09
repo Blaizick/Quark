@@ -116,17 +116,119 @@ int main(int, char**)
     ImGui::StyleColorsDark();
     //ImGui::StyleColorsLight();
 
-    // Setup scaling
     ImGuiStyle& style = ImGui::GetStyle();
+    ImVec4* colors = style.Colors;
+
+    auto rgb = [](int r, int g, int b, float a = 1.0f)
+    {
+        return ImVec4(r / 255.f, g / 255.f, b / 255.f, a);
+    };
+
+    const ImVec4 bg         = rgb(22, 25, 37);
+    const ImVec4 bgAlt      = rgb(36, 40, 60);
+    const ImVec4 bgLight    = rgb(50, 50, 50);
+    const ImVec4 accent     = rgb(133, 0, 247);
+    const ImVec4 accentHover= rgb(150, 40, 255);
+    const ImVec4 text       = rgb(255, 255, 255);
+    const ImVec4 textDim    = rgb(136, 136, 136);
+
+    colors[ImGuiCol_Text]                 = text;
+    colors[ImGuiCol_TextDisabled]         = textDim;
+
+    colors[ImGuiCol_WindowBg]             = bg;
+    colors[ImGuiCol_ChildBg]              = bg;
+    colors[ImGuiCol_PopupBg]              = rgb(33, 33, 33);
+
+    colors[ImGuiCol_Border]               = rgb(55, 55, 55);
+    colors[ImGuiCol_BorderShadow]         = ImVec4(0,0,0,0);
+
+    colors[ImGuiCol_FrameBg]              = bgAlt;
+    colors[ImGuiCol_FrameBgHovered]       = accentHover;
+    colors[ImGuiCol_FrameBgActive]        = accent;
+
+    colors[ImGuiCol_TitleBg]              = bg;
+    colors[ImGuiCol_TitleBgActive]        = bg;
+    colors[ImGuiCol_TitleBgCollapsed]     = bg;
+
+    colors[ImGuiCol_MenuBarBg]            = bgAlt;
+
+    colors[ImGuiCol_ScrollbarBg]          = bg;
+    colors[ImGuiCol_ScrollbarGrab]        = rgb(55, 55, 55);
+    colors[ImGuiCol_ScrollbarGrabHovered] = accentHover;
+    colors[ImGuiCol_ScrollbarGrabActive]  = accent;
+
+    colors[ImGuiCol_CheckMark]            = accent;
+
+    colors[ImGuiCol_SliderGrab]           = accent;
+    colors[ImGuiCol_SliderGrabActive]     = accentHover;
+
+    colors[ImGuiCol_Button]               = bgAlt;
+    colors[ImGuiCol_ButtonHovered]        = accentHover;
+    colors[ImGuiCol_ButtonActive]         = accent;
+
+    colors[ImGuiCol_Header]               = bgLight;
+    colors[ImGuiCol_HeaderHovered]        = accentHover;
+    colors[ImGuiCol_HeaderActive]         = accent;
+
+    colors[ImGuiCol_Separator]            = rgb(55, 55, 55);
+    colors[ImGuiCol_SeparatorHovered]     = accentHover;
+    colors[ImGuiCol_SeparatorActive]      = accent;
+
+    colors[ImGuiCol_ResizeGrip]           = accent;
+    colors[ImGuiCol_ResizeGripHovered]    = accentHover;
+    colors[ImGuiCol_ResizeGripActive]     = accent;
+
+    colors[ImGuiCol_Tab]                  = bgAlt;
+    colors[ImGuiCol_TabHovered]           = accentHover;
+    colors[ImGuiCol_TabActive]            = accent;
+    colors[ImGuiCol_TabSelected]          = accent;
+    colors[ImGuiCol_TabDimmed]            = bg;
+    colors[ImGuiCol_TabDimmedSelected]    = bgAlt;
+
+    colors[ImGuiCol_DockingPreview]       = rgb(133, 0, 247, 0.7f);
+
+    colors[ImGuiCol_PlotLines]            = text;
+    colors[ImGuiCol_PlotLinesHovered]     = accent;
+    colors[ImGuiCol_PlotHistogram]        = accent;
+    colors[ImGuiCol_PlotHistogramHovered] = accentHover;
+
+    colors[ImGuiCol_TableHeaderBg]        = bgLight;
+    colors[ImGuiCol_TableBorderStrong]    = rgb(55, 55, 55);
+    colors[ImGuiCol_TableBorderLight]     = rgb(46, 46, 46);
+
+    colors[ImGuiCol_TextSelectedBg]       = rgb(133, 0, 247, 0.45f);
+
+    colors[ImGuiCol_DragDropTarget]       = accent;
+
+    colors[ImGuiCol_NavCursor]            = accent;
+    colors[ImGuiCol_NavWindowingHighlight]= accent;
+    colors[ImGuiCol_NavHighlight]         = accent;
+
+    // style.WindowRounding    = 8.0f;
+    // style.ChildRounding     = 8.0f;
+    // style.FrameRounding     = 6.0f;
+    // style.PopupRounding     = 8.0f;
+    // style.GrabRounding      = 6.0f;
+    // style.ScrollbarRounding = 6.0f;
+    // style.TabRounding       = 6.0f;
+
+    // style.FrameBorderSize   = 1.0f;
+    // style.WindowBorderSize  = 1.0f;
+
     style.ScaleAllSizes(main_scale);        // Bake a fixed style scale. (until we have a solution for dynamic style scaling, changing this requires resetting Style + calling this again)
     style.FontScaleDpi = main_scale;        // Set initial font scale. (in docking branch: using io.ConfigDpiScaleFonts=true automatically overrides this for every window depending on the current monitor)
+    
     io.ConfigDpiScaleFonts = true;          // [Experimental] Automatically overwrite style.FontScaleDpi in Begin() when Monitor DPI changes. This will scale fonts but _NOT_ scale sizes/padding for now.
     io.ConfigDpiScaleViewports = true;      // [Experimental] Scale Dear ImGui and Platform Windows when Monitor DPI changes.
+    io.Fonts->AddFontFromFileTTF("assets/fonts/OpenSans-Regular.ttf", 16.0f);
+    io.FontDefault = io.Fonts->AddFontFromFileTTF("assets/fonts/OpenSans-Regular.ttf", 16.0f);
 
     // When viewports are enabled we tweak WindowRounding/WindowBg so platform windows can look identical to regular ones.
     if (io.ConfigFlags & ImGuiConfigFlags_ViewportsEnable)
     {
-        style.WindowRounding = 0.0f;
+        // style.WindowRounding = 5.3f;
+        // style.FrameRounding = 2.3f;
+        // style.ScrollbarRounding = 0;
         style.Colors[ImGuiCol_WindowBg].w = 1.0f;
     }
 

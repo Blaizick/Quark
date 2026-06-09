@@ -26,13 +26,12 @@ namespace Quark {
     class ObjectManager;
     class PlaceholderUpdator;
     class TimeManager;
+    class ResourceManager;
 
-
-    //TODO Deleting Game Object
-    //TODO Creating Mono Behaviour from inspector
-    //TODO Inspector Window
-    //TODO Architecture?
-    //TODO Resource Management
+    //TODO Make scripting stuff less terrible
+    //TODO Sprites
+    //TODO Batching
+    //TODO ImGizmo
     //TODO Scene Serialization
     //TODO Input Handling
     //TODO Play Button
@@ -53,6 +52,7 @@ namespace Quark {
         std::shared_ptr<ReflectionManager> reflectionManager;
         std::shared_ptr<ObjectManager> objectManager;
         std::shared_ptr<TimeManager> timeManager;
+        std::shared_ptr<ResourceManager> resourceManager;
 
         Core();
 

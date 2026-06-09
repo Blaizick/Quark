@@ -45,6 +45,7 @@ namespace QuarkEditor {
     void Editor::init() {
         sceneViewportPanel->init();
         sceneHierarchyPanel->init();
+        contentBrowserPanel->init();
     }
 
     void Editor::draw() {
@@ -54,5 +55,6 @@ namespace QuarkEditor {
         sceneViewportPanel->draw();
         sceneHierarchyPanel->draw();
         inspectorPanel->draw();
+        contentBrowserPanel->draw();
     }
 }

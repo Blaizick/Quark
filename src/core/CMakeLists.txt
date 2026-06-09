@@ -6,6 +6,7 @@ add_library(core STATIC
         Core.cpp
         Core.h
         Objects.h
+        Object.hpp
         debug/Logging.cpp
         debug/Logging.h
         debug/Assert.h
@@ -41,6 +42,9 @@ add_library(core STATIC
         scripting/MonoBehaviourWrapperComponent.h
         scripting/MonoCachedObjects.h
         scripting/MonoObjectWrapper.h
+        resources/Asset.hpp
+        resources/ResourceManager.hpp
+        resources/ResourceManager.cpp
 )
 
 target_include_directories(core PUBLIC
